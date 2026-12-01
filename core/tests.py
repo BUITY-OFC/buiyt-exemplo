@@ -1,6 +1,8 @@
 from django.test import TestCase
 from django.urls import reverse
 
+from .dashboard_data import SECTION_META
+
 
 class CoreViewsTests(TestCase):
     def test_home_creates_and_updates_session(self):
@@ -27,15 +29,40 @@ class CoreViewsTests(TestCase):
         self.assertNotEqual(self.client.session.session_key, 'stale-nonexistent-session-key')
         self.assertEqual(self.client.session['visits'], 1)
 
-    def test_unified_auth_page_renders_both_modes(self):
+    def test_unified_auth_page_renders_and_redirects_to_dashboard(self):
         login_res = self.client.get(reverse('core:auth'))
         self.assertEqual(login_res.status_code, 200)
         self.assertContains(login_res, 'Entrar na sua conta')
         self.assertContains(login_res, 'Criar conta na BUITY')
 
-        reg_res = self.client.get(reverse('core:auth') + '?modo=cadastro')
-        self.assertEqual(reg_res.status_code, 200)
-        self.assertEqual(reg_res.context['active_tab'], 'cadastro')
+        post_res = self.client.post(
+            reverse('core:auth'),
+            {'action': 'login', 'email': 'operador@buityoficial.com', 'password': 'demo'},
+        )
+        self.assertRedirects(post_res, reverse('core:dashboard'))
+        self.assertEqual(self.client.session['auth_user']['email'], 'operador@buityoficial.com')
+
+    def test_dashboard_all_13_sections_render(self):
+        default_res = self.client.get(reverse('core:dashboard'))
+        self.assertEqual(default_res.status_code, 200)
+        self.assertContains(default_res, 'PAINEL DE GESTÃO')
+
+        for slug, meta in SECTION_META.items():
+            res = self.client.get(reverse('core:dashboard_section', args=[slug]))
+            self.assertEqual(res.status_code, 200, msg=f'Failed on section {slug}')
+            self.assertContains(res, meta['title'])
+
+    def test_dashboard_global_search(self):
+        res = self.client.get(reverse('core:dashboard_section', args=['pesquisa']) + '?q=Atlas')
+        self.assertEqual(res.status_code, 200)
+        self.assertContains(res, 'Atlas Logística')
+        self.assertGreater(res.context['search_results']['total'], 0)
+
+    def test_logout_clears_auth_user(self):
+        self.client.post(reverse('core:auth'), {'email': 'teste@buityoficial.com', 'password': '123'})
+        res = self.client.get(reverse('core:logout'))
+        self.assertRedirects(res, reverse('core:auth'))
+        self.assertNotIn('auth_user', self.client.session)
 
     def test_health_returns_json_ok(self):
         response = self.client.get(reverse('core:health'))

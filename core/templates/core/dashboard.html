@@ -1,0 +1,595 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ section_meta.title }} — Painel BUITY</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'core/styles.css' %}">
+</head>
+<body class="dash-body">
+    <div class="dash-shell">
+        <aside class="dash-sidebar" aria-label="Menu do Painel de Gestão">
+            <div class="dash-brand-block">
+                <a href="{% url 'core:home' %}" class="brand">
+                    <span class="brand-mark">B</span>
+                    <span>BUITY</span>
+                </a>
+                <span class="dash-brand-sub">PAINEL DE GESTÃO</span>
+            </div>
+
+            <nav class="dash-nav">
+                {% for group in nav_groups %}
+                    <div class="dash-nav-group">
+                        <span class="dash-nav-label">{{ group.label }}</span>
+                        <ul>
+                            {% for item in group.items %}
+                                <li>
+                                    <a
+                                        href="{% url 'core:dashboard_section' item.slug %}"
+                                        class="dash-nav-link {% if active_section == item.slug %}is-active{% endif %}"
+                                    >
+                                        <span class="dash-nav-code">{{ item.code }}</span>
+                                        <span>{{ item.title }}</span>
+                                    </a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endfor %}
+            </nav>
+
+            <div class="dash-sidebar-footer">
+                <div class="dash-user-card">
+                    <strong>{{ current_user.name }}</strong>
+                    <span>{{ current_user.email }}</span>
+                </div>
+                <div class="dash-sidebar-actions">
+                    <a href="{% url 'core:home' %}" class="dash-foot-link">Site</a>
+                    <a href="{% url 'core:logout' %}" class="dash-foot-link dash-foot-logout">Sair</a>
+                </div>
+            </div>
+        </aside>
+
+        <div class="dash-workspace">
+            <header class="dash-topbar">
+                <div>
+                    <span class="dash-breadcrumb">Painel / {{ section_meta.title }}</span>
+                    <h1>{{ section_meta.title }}</h1>
+                </div>
+
+                <div class="dash-topbar-right">
+                    <form method="get" action="{% url 'core:dashboard_section' 'pesquisa' %}" class="dash-search-form">
+                        <input
+                            type="search"
+                            name="q"
+                            value="{{ search_query }}"
+                            class="dash-search-input"
+                            placeholder="Buscar pedidos, clientes, projetos..."
+                            aria-label="Pesquisar no painel"
+                        >
+                        <button type="submit" class="btn btn-dark">Buscar</button>
+                    </form>
+
+                    <div class="dash-session-tag">
+                        <span class="status-dot"></span>
+                        <code>{{ session_id_short }}</code>
+                    </div>
+                </div>
+            </header>
+
+            <main class="dash-content">
+                <p class="dash-subtitle">{{ section_meta.subtitle }}</p>
+
+                {% if active_section == 'visao-geral' %}
+                    <div class="kpi-grid">
+                        <div class="kpi-card kpi-accent">
+                            <span class="kpi-label">Pedidos ativos</span>
+                            <strong class="kpi-value">05</strong>
+                            <span class="kpi-meta">3 em sistemas · 2 em marketing</span>
+                        </div>
+                        <div class="kpi-card">
+                            <span class="kpi-label">Projetos em execução</span>
+                            <strong class="kpi-value">04</strong>
+                            <span class="kpi-meta">Média de 61% concluído</span>
+                        </div>
+                        <div class="kpi-card">
+                            <span class="kpi-label">Faturamento do mês</span>
+                            <strong class="kpi-value">R$ 35.550</strong>
+                            <span class="kpi-meta">R$ 26.600 recebidos · R$ 8.950 a receber</span>
+                        </div>
+                        <div class="kpi-card">
+                            <span class="kpi-label">Clientes ativos</span>
+                            <strong class="kpi-value">05</strong>
+                            <span class="kpi-meta">4 contratos vigentes</span>
+                        </div>
+                    </div>
+
+                    <div class="dash-grid-2">
+                        <section class="panel-box">
+                            <div class="panel-box-head">
+                                <h2>Pedidos recentes</h2>
+                                <a href="{% url 'core:dashboard_section' 'pedidos' %}" class="panel-link">Ver todos</a>
+                            </div>
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Cliente</th>
+                                            <th>Serviço</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for o in orders %}
+                                            <tr>
+                                                <td><code>{{ o.id }}</code></td>
+                                                <td><strong>{{ o.client }}</strong></td>
+                                                <td>{{ o.service }}</td>
+                                                <td><span class="pill pill-{{ o.badge }}">{{ o.status }}</span></td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+
+                        <section class="panel-box">
+                            <div class="panel-box-head">
+                                <h2>Próximos compromissos</h2>
+                                <a href="{% url 'core:dashboard_section' 'agenda' %}" class="panel-link">Abrir agenda</a>
+                            </div>
+                            <ul class="stack-list">
+                                {% for item in agenda_items %}
+                                    <li class="stack-item">
+                                        <div>
+                                            <strong>{{ item.title }}</strong>
+                                            <span>{{ item.owner }} · {{ item.type }}</span>
+                                        </div>
+                                        <code class="stack-meta">{{ item.date }}</code>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </section>
+                    </div>
+
+                {% elif active_section == 'pedidos' %}
+                    <section class="panel-box">
+                        <div class="panel-box-head">
+                            <h2>Fila de pedidos ({{ orders|length }})</h2>
+                            <span class="pill pill-lime">Operação ativa</span>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Código</th>
+                                        <th>Cliente</th>
+                                        <th>Serviço</th>
+                                        <th>Frente</th>
+                                        <th>Prazo</th>
+                                        <th>Valor</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for o in orders %}
+                                        <tr>
+                                            <td><code>{{ o.id }}</code></td>
+                                            <td><strong>{{ o.client }}</strong></td>
+                                            <td>{{ o.service }}</td>
+                                            <td>{{ o.area }}</td>
+                                            <td>{{ o.deadline }}</td>
+                                            <td><strong>{{ o.value }}</strong></td>
+                                            <td><span class="pill pill-{{ o.badge }}">{{ o.status }}</span></td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                {% elif active_section == 'estatisticas' %}
+                    <div class="kpi-grid">
+                        <div class="kpi-card kpi-accent">
+                            <span class="kpi-label">Entregas no prazo</span>
+                            <strong class="kpi-value">96%</strong>
+                            <span class="kpi-meta">Últimos 90 dias</span>
+                        </div>
+                        <div class="kpi-card">
+                            <span class="kpi-label">Ticket médio</span>
+                            <strong class="kpi-value">R$ 10.260</strong>
+                            <span class="kpi-meta">Por projeto fechado</span>
+                        </div>
+                        <div class="kpi-card">
+                            <span class="kpi-label">Retenção de clientes</span>
+                            <strong class="kpi-value">92%</strong>
+                            <span class="kpi-meta">Base recorrente ativa</span>
+                        </div>
+                        <div class="kpi-card">
+                            <span class="kpi-label">Receita acumulada</span>
+                            <strong class="kpi-value">R$ 63.900</strong>
+                            <span class="kpi-meta">Trimestre atual</span>
+                        </div>
+                    </div>
+
+                    <section class="panel-box">
+                        <div class="panel-box-head">
+                            <h2>Participação por frente de atuação</h2>
+                        </div>
+                        <div class="bar-list">
+                            {% for row in stats_breakdown %}
+                                <div class="bar-item">
+                                    <div class="bar-head">
+                                        <strong>{{ row.label }}</strong>
+                                        <span>{{ row.revenue }} ({{ row.share }}%)</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-fill" style="width: {{ row.share }}%;"></div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </section>
+
+                {% elif active_section == 'pesquisa' %}
+                    <section class="panel-box">
+                        <div class="panel-box-head">
+                            <h2>Pesquisa global no painel</h2>
+                        </div>
+                        <form method="get" action="{% url 'core:dashboard_section' 'pesquisa' %}" class="search-page-form">
+                            <input
+                                type="search"
+                                name="q"
+                                value="{{ search_query }}"
+                                class="form-control"
+                                placeholder="Digite cliente, código (ex: PED-1042, Atlas, Marketing, PRJ-201)..."
+                            >
+                            <button type="submit" class="btn btn-lime">Pesquisar</button>
+                        </form>
+
+                        {% if search_query %}
+                            <p class="search-summary">
+                                <strong>{{ search_results.total }}</strong> resultado(s) encontrado(s) para <code>{{ search_query }}</code>.
+                            </p>
+
+                            {% if search_results.orders %}
+                                <h3 class="sub-heading">Pedidos</h3>
+                                <ul class="stack-list">
+                                    {% for o in search_results.orders %}
+                                        <li class="stack-item">
+                                            <div><strong>{{ o.id }} — {{ o.client }}</strong><span>{{ o.service }} · {{ o.area }}</span></div>
+                                            <span class="pill pill-{{ o.badge }}">{{ o.status }}</span>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+
+                            {% if search_results.clients %}
+                                <h3 class="sub-heading">Clientes</h3>
+                                <ul class="stack-list">
+                                    {% for c in search_results.clients %}
+                                        <li class="stack-item">
+                                            <div><strong>{{ c.name }}</strong><span>{{ c.contact }} · {{ c.segment }}</span></div>
+                                            <span class="pill pill-lime">{{ c.status }}</span>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+
+                            {% if search_results.projects %}
+                                <h3 class="sub-heading">Projetos</h3>
+                                <ul class="stack-list">
+                                    {% for p in search_results.projects %}
+                                        <li class="stack-item">
+                                            <div><strong>{{ p.code }} — {{ p.name }}</strong><span>{{ p.client }} · {{ p.lead }}</span></div>
+                                            <code class="stack-meta">{{ p.progress }}%</code>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+
+                            {% if search_results.contracts %}
+                                <h3 class="sub-heading">Contratos</h3>
+                                <ul class="stack-list">
+                                    {% for c in search_results.contracts %}
+                                        <li class="stack-item">
+                                            <div><strong>{{ c.number }} — {{ c.client }}</strong><span>{{ c.scope }}</span></div>
+                                            <span class="pill pill-neutral">{{ c.status }}</span>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        {% else %}
+                            <p class="search-summary">Digite um termo acima para filtrar pedidos, clientes, projetos e contratos.</p>
+                        {% endif %}
+                    </section>
+
+                {% elif active_section == 'clientes' %}
+                    <section class="panel-box">
+                        <div class="panel-box-head">
+                            <h2>Diretório de clientes ({{ clients|length }})</h2>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Empresa</th>
+                                        <th>Responsável</th>
+                                        <th>E-mail</th>
+                                        <th>Segmento</th>
+                                        <th>Projetos</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for c in clients %}
+                                        <tr>
+                                            <td><strong>{{ c.name }}</strong></td>
+                                            <td>{{ c.contact }}</td>
+                                            <td><code>{{ c.email }}</code></td>
+                                            <td>{{ c.segment }}</td>
+                                            <td>{{ c.projects }}</td>
+                                            <td><span class="pill pill-lime">{{ c.status }}</span></td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                {% elif active_section == 'contas-clientes' %}
+                    <section class="panel-box">
+                        <div class="panel-box-head">
+                            <h2>Contas de acesso dos clientes</h2>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Conta</th>
+                                        <th>E-mail de acesso</th>
+                                        <th>Perfil</th>
+                                        <th>Último acesso</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for acc in client_accounts %}
+                                        <tr>
+                                            <td><strong>{{ acc.account }}</strong></td>
+                                            <td><code>{{ acc.email }}</code></td>
+                                            <td>{{ acc.role }}</td>
+                                            <td>{{ acc.last_access }}</td>
+                                            <td><span class="pill pill-neutral">{{ acc.status }}</span></td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                {% elif active_section == 'projetos' %}
+                    <div class="dash-grid-2">
+                        {% for p in projects %}
+                            <article class="panel-box">
+                                <div class="panel-box-head">
+                                    <div>
+                                        <span class="card-index-light">{{ p.code }} · {{ p.area }}</span>
+                                        <h2>{{ p.name }}</h2>
+                                    </div>
+                                    <code class="stack-meta">{{ p.progress }}%</code>
+                                </div>
+                                <p class="project-meta">Cliente: <strong>{{ p.client }}</strong> · Responsável: {{ p.lead }}</p>
+                                <p class="project-meta">Etapa atual: {{ p.stage }} · Entrega: {{ p.due }}</p>
+                                <div class="progress-track" style="margin-top: 1rem;">
+                                    <div class="progress-fill" style="width: {{ p.progress }}%;"></div>
+                                </div>
+                            </article>
+                        {% endfor %}
+                    </div>
+
+                {% elif active_section == 'contratos' %}
+                    <section class="panel-box">
+                        <div class="panel-box-head">
+                            <h2>Contratos registrados ({{ contracts|length }})</h2>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Número</th>
+                                        <th>Cliente</th>
+                                        <th>Objeto</th>
+                                        <th>Vigência</th>
+                                        <th>Valor</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for c in contracts %}
+                                        <tr>
+                                            <td><code>{{ c.number }}</code></td>
+                                            <td><strong>{{ c.client }}</strong></td>
+                                            <td>{{ c.scope }}</td>
+                                            <td>{{ c.term }}</td>
+                                            <td><strong>{{ c.value }}</strong></td>
+                                            <td><span class="pill pill-lime">{{ c.status }}</span></td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                {% elif active_section == 'financeiro' %}
+                    <div class="kpi-grid">
+                        <div class="kpi-card kpi-accent">
+                            <span class="kpi-label">Recebido</span>
+                            <strong class="kpi-value">R$ 26.600</strong>
+                            <span class="kpi-meta">2 faturas quitadas</span>
+                        </div>
+                        <div class="kpi-card">
+                            <span class="kpi-label">A receber</span>
+                            <strong class="kpi-value">R$ 8.950</strong>
+                            <span class="kpi-meta">2 faturas em aberto</span>
+                        </div>
+                        <div class="kpi-card">
+                            <span class="kpi-label">Custos operacionais</span>
+                            <strong class="kpi-value">R$ 4.180</strong>
+                            <span class="kpi-meta">Infraestrutura e licenças</span>
+                        </div>
+                        <div class="kpi-card">
+                            <span class="kpi-label">Saldo projetado</span>
+                            <strong class="kpi-value">R$ 31.370</strong>
+                            <span class="kpi-meta">Período atual</span>
+                        </div>
+                    </div>
+
+                    <section class="panel-box">
+                        <div class="panel-box-head">
+                            <h2>Lançamentos financeiros</h2>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Fatura</th>
+                                        <th>Cliente</th>
+                                        <th>Vencimento</th>
+                                        <th>Método</th>
+                                        <th>Valor</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for f in finance_entries %}
+                                        <tr>
+                                            <td><code>{{ f.ref }}</code></td>
+                                            <td><strong>{{ f.client }}</strong></td>
+                                            <td>{{ f.due }}</td>
+                                            <td>{{ f.method }}</td>
+                                            <td><strong>{{ f.amount }}</strong></td>
+                                            <td><span class="pill pill-neutral">{{ f.status }}</span></td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                {% elif active_section == 'agenda' %}
+                    <section class="panel-box">
+                        <div class="panel-box-head">
+                            <h2>Agenda interna da equipe</h2>
+                        </div>
+                        <ul class="stack-list">
+                            {% for item in agenda_items %}
+                                <li class="stack-item">
+                                    <div>
+                                        <strong>{{ item.title }}</strong>
+                                        <span>Responsável: {{ item.owner }} · Frente: {{ item.type }}</span>
+                                    </div>
+                                    <code class="stack-meta">{{ item.date }}</code>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </section>
+
+                {% elif active_section == 'comunicacoes' %}
+                    <section class="panel-box">
+                        <div class="panel-box-head">
+                            <h2>Central de comunicações</h2>
+                        </div>
+                        <ul class="stack-list">
+                            {% for msg in communications %}
+                                <li class="stack-item">
+                                    <div>
+                                        <strong>{{ msg.subject }}</strong>
+                                        <span>{{ msg.sender }} · {{ msg.channel }} · {{ msg.time }}</span>
+                                    </div>
+                                    <span class="pill pill-neutral">{{ msg.status }}</span>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </section>
+
+                {% elif active_section == 'equipe' %}
+                    <section class="panel-box">
+                        <div class="panel-box-head">
+                            <h2>Membros da equipe BUITY</h2>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Cargo</th>
+                                        <th>Área</th>
+                                        <th>Projetos ativos</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for member in team_members %}
+                                        <tr>
+                                            <td><strong>{{ member.name }}</strong></td>
+                                            <td>{{ member.role }}</td>
+                                            <td>{{ member.area }}</td>
+                                            <td>{{ member.projects }}</td>
+                                            <td><span class="pill pill-lime">{{ member.status }}</span></td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                {% elif active_section == 'configuracoes' %}
+                    <div class="dash-grid-2">
+                        <section class="panel-box">
+                            <div class="panel-box-head">
+                                <h2>Dados da organização</h2>
+                            </div>
+                            <ul class="stack-list">
+                                <li class="stack-item">
+                                    <div><strong>Empresa</strong><span>Razão / Marca principal</span></div>
+                                    <code>BUITY</code>
+                                </li>
+                                <li class="stack-item">
+                                    <div><strong>Domínio oficial</strong><span>Produção</span></div>
+                                    <code>buityoficial.com</code>
+                                </li>
+                                <li class="stack-item">
+                                    <div><strong>Fuso horário</strong><span>Padrão do sistema</span></div>
+                                    <code>America/Sao_Paulo</code>
+                                </li>
+                                <li class="stack-item">
+                                    <div><strong>Sessão atual</strong><span>Identificador ativo</span></div>
+                                    <code>{{ session_id_short }}</code>
+                                </li>
+                            </ul>
+                        </section>
+
+                        <section class="panel-box">
+                            <div class="panel-box-head">
+                                <h2>Políticas e governança</h2>
+                            </div>
+                            <ul class="stack-list">
+                                <li class="stack-item"><div><strong>Termos de Serviço</strong><span>Ativo na página pública</span></div><span class="pill pill-lime">Ativo</span></li>
+                                <li class="stack-item"><div><strong>Política de Privacidade</strong><span>Conformidade LGPD</span></div><span class="pill pill-lime">Ativo</span></li>
+                                <li class="stack-item"><div><strong>Pagamento, Reembolso e Cancelamento</strong><span>Regras contratuais</span></div><span class="pill pill-lime">Ativo</span></li>
+                                <li class="stack-item"><div><strong>Política de Entrega</strong><span>Prazos e homologação</span></div><span class="pill pill-lime">Ativo</span></li>
+                            </ul>
+                        </section>
+                    </div>
+                {% endif %}
+            </main>
+        </div>
+    </div>
+</body>
+</html>
