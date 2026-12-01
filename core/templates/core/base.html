@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}BUITY — Soluções Tecnológicas e Digitais{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'core/styles.css' %}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="{% url 'core:home' %}" class="brand">
+                <span class="brand-mark">B</span>
+                <span>BUITY</span>
+            </a>
+
+            <nav aria-label="Navegação principal">
+                <ul class="nav-links">
+                    <li><a href="{% url 'core:home' %}#servicos">Soluções</a></li>
+                    <li><a href="{% url 'core:home' %}#sobre">A BUITY</a></li>
+                    <li><a href="{% url 'core:home' %}#politicas">Termos e Políticas</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="{% url 'core:auth' %}" class="btn btn-lime">Área do cliente</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="{% url 'core:home' %}" class="brand">
+                        <span class="brand-mark">B</span>
+                        <span>BUITY</span>
+                    </a>
+                    <p class="footer-tagline">
+                        Empresa brasileira de tecnologia e soluções digitais. Transformando ideias em soluções.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Soluções</h4>
+                    <ul>
+                        <li><a href="{% url 'core:home' %}#servicos">Sistemas Personalizados</a></li>
+                        <li><a href="{% url 'core:home' %}#servicos">Sites e Plataformas</a></li>
+                        <li><a href="{% url 'core:home' %}#servicos">Automação de Processos</a></li>
+                        <li><a href="{% url 'core:home' %}#servicos">Marketing Digital</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>A BUITY</h4>
+                    <ul>
+                        <li><a href="{% url 'core:home' %}#sobre">Sobre a BUITY</a></li>
+                        <li><a href="{% url 'core:home' %}#sobre">Missão, Visão e Valores</a></li>
+                        <li><a href="{% url 'core:home' %}#politicas">Termos de Serviço</a></li>
+                        <li><a href="{% url 'core:home' %}#politicas">Política de Privacidade</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Área do cliente</h4>
+                    <ul>
+                        <li><a href="{% url 'core:auth' %}?modo=login">Entrar na conta</a></li>
+                        <li><a href="{% url 'core:auth' %}?modo=cadastro">Criar cadastro</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>BUITY — Tecnologia, criatividade e resultados.</span>
+                <span>Transparência, confiança e compromisso.</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

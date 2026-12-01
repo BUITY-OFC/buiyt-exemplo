@@ -1,0 +1,217 @@
+{% extends 'core/base.html' %}
+
+{% block title %}BUITY — Soluções Tecnológicas e Digitais{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <div class="hero-grid">
+            <div>
+                <span class="eyebrow">Tecnologia, criatividade e resultados</span>
+                <h1>Sistemas, Softwares e Marketing Digital para o seu negócio</h1>
+                <p class="hero-subtitle">
+                    A BUITY é uma empresa brasileira de tecnologia e soluções digitais. Transformamos
+                    ideias em sistemas personalizados, plataformas web, automações e estratégias digitais
+                    que impulsionam projetos e empresas.
+                </p>
+                <div class="hero-actions">
+                    <a href="#servicos" class="btn btn-lime btn-lg">Conhecer soluções</a>
+                    <a href="{% url 'core:auth' %}" class="btn btn-outline-dark btn-lg">Acessar área do cliente</a>
+                </div>
+            </div>
+
+            <aside class="hero-panel">
+                <div class="hero-panel-title">Atuação BUITY</div>
+                <div class="hero-stat-list">
+                    <div class="hero-stat">
+                        <strong>Desenvolvimento de Sistemas</strong>
+                        <span>Softwares personalizados, plataformas digitais e automação sob demanda.</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>Marketing Digital</strong>
+                        <span>Estratégia, gestão de redes, identidade visual e presença digital.</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>Governança e Clareza</strong>
+                        <span>Políticas transparentes de serviço, entrega, pagamento e privacidade.</span>
+                    </div>
+                </div>
+
+                <div class="session-strip" title="Sessão criada automaticamente ao acessar a página">
+                    <span class="session-strip-left">
+                        <span class="status-dot"></span>
+                        <span>Sessão: <code>{{ session_id_short }}</code></span>
+                    </span>
+                    <span>Visitas: <code>{{ visit_count }}</code></span>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<section id="servicos" class="section-light">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-kicker-light">Nossos Serviços</span>
+            <h2>Soluções completas e adaptáveis para cada projeto</h2>
+            <p>
+                Atuamos em duas frentes principais para atender pessoas, projetos e empresas que
+                desejam organizar operações, automatizar rotinas e se destacar no mercado digital.
+            </p>
+        </div>
+
+        <div class="grid-2">
+            <article class="card-light card-accent">
+                <span class="card-index-light">SOLUÇÃO 01</span>
+                <h3>Desenvolvimento de Sistemas e Softwares</h3>
+                <p>
+                    Engenharia de software sob medida com foco em desempenho, organização e evolução contínua.
+                </p>
+                <ul class="service-list">
+                    <li>Criação de sistemas personalizados</li>
+                    <li>Desenvolvimento de sites e plataformas</li>
+                    <li>Automação de processos</li>
+                    <li>Soluções digitais sob demanda</li>
+                </ul>
+            </article>
+
+            <article class="card-light card-accent">
+                <span class="card-index-light">SOLUÇÃO 02</span>
+                <h3>Marketing Digital</h3>
+                <p>
+                    Planejamento estratégico e identidade visual para consolidar sua marca no ambiente digital.
+                </p>
+                <ul class="service-list">
+                    <li>Criação de estratégias digitais</li>
+                    <li>Gestão de redes sociais</li>
+                    <li>Criação de conteúdos e artes</li>
+                    <li>Identidade visual</li>
+                    <li>Planejamento de presença digital</li>
+                </ul>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section id="sobre" class="section-dark">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-kicker-dark">Sobre a BUITY</span>
+            <h2>Transformando ideias em soluções com qualidade e compromisso</h2>
+            <p>
+                Buscamos construir uma marca reconhecida pela qualidade, inovação, compromisso e
+                profissionalismo em cada trabalho realizado. Acreditamos que o futuro é construído
+                por meio de boas ideias, dedicação e tecnologia.
+            </p>
+        </div>
+
+        <div class="grid-3">
+            <article class="card-dark">
+                <span class="card-index-dark">01 / MISSÃO</span>
+                <h3>Nossa Missão</h3>
+                <p>
+                    Desenvolver soluções digitais que agreguem valor real e facilitem a evolução de
+                    nossos clientes.
+                </p>
+            </article>
+
+            <article class="card-dark">
+                <span class="card-index-dark">02 / VISÃO</span>
+                <h3>Nossa Visão</h3>
+                <p>
+                    Crescer no mercado tecnológico e nos tornar uma referência em soluções digitais.
+                </p>
+            </article>
+
+            <article class="card-dark">
+                <span class="card-index-dark">03 / VALORES</span>
+                <h3>Nossos Valores</h3>
+                <p>Diretrizes que sustentam cada entrega e relacionamento da BUITY:</p>
+                <div class="values-tags">
+                    <span class="tag-dark">Inovação</span>
+                    <span class="tag-dark">Transparência</span>
+                    <span class="tag-dark">Responsabilidade</span>
+                    <span class="tag-dark">Qualidade</span>
+                    <span class="tag-dark">Compromisso</span>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section id="politicas" class="section-white">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-kicker-light">Termos e Políticas</span>
+            <h2>Transparência, confiança e compromisso</h2>
+            <p>
+                A BUITY preza pela transparência, responsabilidade e profissionalismo em todas as
+                relações com seus clientes. Conheça nossas diretrizes para contratação e uso dos serviços.
+            </p>
+        </div>
+
+        <div class="grid-3">
+            <article class="card-light">
+                <span class="card-index-light">01</span>
+                <h3>Termos de Serviço</h3>
+                <p>Condições gerais para contratação e utilização dos serviços da BUITY.</p>
+            </article>
+
+            <article class="card-light">
+                <span class="card-index-light">02</span>
+                <h3>Política de Privacidade</h3>
+                <p>Informações sobre coleta, utilização, armazenamento e proteção de dados pessoais.</p>
+            </article>
+
+            <article class="card-light">
+                <span class="card-index-light">03</span>
+                <h3>Política de Pagamento</h3>
+                <p>Condições, métodos e procedimentos relacionados aos pagamentos.</p>
+            </article>
+
+            <article class="card-light">
+                <span class="card-index-light">04</span>
+                <h3>Política de Reembolso</h3>
+                <p>Regras e condições aplicáveis às solicitações de reembolso.</p>
+            </article>
+
+            <article class="card-light">
+                <span class="card-index-light">05</span>
+                <h3>Política de Cancelamento</h3>
+                <p>Diretrizes para cancelamentos de serviços e projetos em andamento.</p>
+            </article>
+
+            <article class="card-light">
+                <span class="card-index-light">06</span>
+                <h3>Política de Entrega</h3>
+                <p>Informações sobre prazos, processos e disponibilização dos serviços contratados.</p>
+            </article>
+        </div>
+
+        <div class="policy-notice">
+            <strong>Importante:</strong> Antes de contratar qualquer serviço, recomendamos a leitura
+            atenta das nossas políticas para compreender seus direitos, deveres e condições estabelecidas
+            pela empresa. Em caso de dúvidas, nossa equipe está disponível para esclarecimentos.
+        </div>
+    </div>
+</section>
+
+<section class="section-forest">
+    <div class="container">
+        <div class="cta-row">
+            <div class="cta-copy">
+                <span class="section-kicker-dark">Área do cliente</span>
+                <h2>Descubra como as soluções da BUITY potencializam o seu negócio</h2>
+                <p>
+                    Acesse sua conta ou realize seu cadastro em uma única página para acompanhar
+                    projetos, solicitações e entregas digitais.
+                </p>
+            </div>
+            <div class="hero-actions">
+                <a href="{% url 'core:auth' %}?modo=cadastro" class="btn btn-lime btn-lg">Criar conta</a>
+                <a href="{% url 'core:auth' %}?modo=login" class="btn btn-outline-dark btn-lg">Entrar</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

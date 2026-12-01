@@ -1,0 +1,223 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Área do Cliente — BUITY{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="container">
+        <div class="auth-split">
+            <aside class="auth-aside">
+                <div>
+                    <span class="eyebrow">Área do cliente</span>
+                    <h1>Acesso único para clientes e novos cadastros</h1>
+                    <p>
+                        Gerencie demandas de desenvolvimento de sistemas, plataformas digitais e
+                        marketing em um só ambiente.
+                    </p>
+                    <ul class="auth-aside-list">
+                        <li>Desenvolvimento de sistemas e softwares sob demanda</li>
+                        <li>Estratégias e gestão de marketing digital</li>
+                        <li>Acompanhamento transparente de entregas e políticas</li>
+                    </ul>
+                </div>
+
+                <div class="session-strip">
+                    <span class="session-strip-left">
+                        <span class="status-dot"></span>
+                        <span>Sessão: <code>{{ session_id_short }}</code></span>
+                    </span>
+                    <span>BUITY</span>
+                </div>
+            </aside>
+
+            <div class="auth-main">
+                <div class="auth-tabs" role="tablist" aria-label="Alternar entre login e cadastro">
+                    <button
+                        type="button"
+                        role="tab"
+                        class="auth-tab {% if active_tab == 'login' %}is-active{% endif %}"
+                        data-tab="login"
+                        aria-selected="{% if active_tab == 'login' %}true{% else %}false{% endif %}"
+                    >
+                        Entrar
+                    </button>
+                    <button
+                        type="button"
+                        role="tab"
+                        class="auth-tab {% if active_tab == 'cadastro' %}is-active{% endif %}"
+                        data-tab="cadastro"
+                        aria-selected="{% if active_tab == 'cadastro' %}true{% else %}false{% endif %}"
+                    >
+                        Criar conta
+                    </button>
+                </div>
+
+                {% if notice %}
+                    <div class="alert-box">{{ notice }}</div>
+                {% endif %}
+
+                <div id="panel-login" class="auth-panel {% if active_tab == 'login' %}is-active{% endif %}">
+                    <div class="auth-panel-header">
+                        <h2>Entrar na sua conta</h2>
+                        <p>Informe seu e-mail e senha cadastrados na BUITY.</p>
+                    </div>
+
+                    <form method="post" action="{% url 'core:auth' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="login">
+
+                        <div class="form-group">
+                            <label for="login_email">E-mail</label>
+                            <input
+                                id="login_email"
+                                name="email"
+                                type="email"
+                                class="form-control"
+                                placeholder="voce@empresa.com.br"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="login_password">Senha</label>
+                            <input
+                                id="login_password"
+                                name="password"
+                                type="password"
+                                class="form-control"
+                                placeholder="Digite sua senha"
+                                autocomplete="current-password"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-row">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="remember">
+                                <span>Manter conectado</span>
+                            </label>
+                            <a href="#" class="text-link" onclick="return false;">Esqueci minha senha</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-lime btn-lg btn-full">Entrar</button>
+                    </form>
+                </div>
+
+                <div id="panel-cadastro" class="auth-panel {% if active_tab == 'cadastro' %}is-active{% endif %}">
+                    <div class="auth-panel-header">
+                        <h2>Criar conta na BUITY</h2>
+                        <p>Preencha seus dados para iniciar seu cadastro.</p>
+                    </div>
+
+                    <form method="post" action="{% url 'core:auth' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="cadastro">
+
+                        <div class="form-group">
+                            <label for="reg_name">Nome completo</label>
+                            <input
+                                id="reg_name"
+                                name="name"
+                                type="text"
+                                class="form-control"
+                                placeholder="Seu nome"
+                                autocomplete="name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reg_email">E-mail</label>
+                            <input
+                                id="reg_email"
+                                name="email"
+                                type="email"
+                                class="form-control"
+                                placeholder="voce@empresa.com.br"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reg_company">Empresa ou projeto (opcional)</label>
+                            <input
+                                id="reg_company"
+                                name="company"
+                                type="text"
+                                class="form-control"
+                                placeholder="Nome da empresa ou projeto"
+                                autocomplete="organization"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reg_password">Senha</label>
+                            <input
+                                id="reg_password"
+                                name="password"
+                                type="password"
+                                class="form-control"
+                                placeholder="Crie uma senha"
+                                autocomplete="new-password"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reg_password_confirm">Confirmar senha</label>
+                            <input
+                                id="reg_password_confirm"
+                                name="password_confirm"
+                                type="password"
+                                class="form-control"
+                                placeholder="Repita sua senha"
+                                autocomplete="new-password"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="accept_terms" required>
+                                <span>
+                                    Li e concordo com os
+                                    <a href="{% url 'core:home' %}#politicas" class="text-link">Termos de Serviço e Política de Privacidade</a>
+                                    da BUITY.
+                                </span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-lime btn-lg btn-full">Criar conta</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+(function () {
+    const tabs = document.querySelectorAll('.auth-tab');
+    const panels = {
+        login: document.getElementById('panel-login'),
+        cadastro: document.getElementById('panel-cadastro'),
+    };
+
+    tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+            const target = tab.getAttribute('data-tab');
+            tabs.forEach(function (t) {
+                const active = t.getAttribute('data-tab') === target;
+                t.classList.toggle('is-active', active);
+                t.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            Object.keys(panels).forEach(function (key) {
+                panels[key].classList.toggle('is-active', key === target);
+            });
+        });
+    });
+})();
+</script>
+{% endblock %}
