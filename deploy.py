@@ -51,7 +51,7 @@ def main():
         run_remote(client, 'uname -a; python3 --version || true; git --version || true', check=False)
         run_remote(
             client,
-            'if command -v apt-get >/dev/null 2>&1; then '
+            'if ! command -v git >/dev/null 2>&1 || ! python3 -m venv --help >/dev/null 2>&1; then '
             'export DEBIAN_FRONTEND=noninteractive; '
             'apt-get update -y && apt-get install -y git python3 python3-venv python3-pip curl; '
             'fi',
@@ -140,18 +140,37 @@ WantedBy=multi-user.target
             check=False,
         )
 
-        # 8. Check if nginx is installed; if so, check status (report only, do not clobber existing sites)
+        # 8. Configure Nginx reverse proxy for buityoficial.com -> 127.0.0.1:6172 (if Nginx is present)
+        nginx_conf = f"""server {{
+    listen 80;
+    server_name {DOMAIN} www.{DOMAIN};
+
+    location / {{
+        proxy_pass http://127.0.0.1:{APP_PORT};
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }}
+}}
+"""
+        run_remote(
+            client,
+            f'if command -v nginx >/dev/null 2>&1; then '
+            f'cat <<\'EOF\' > /etc/nginx/sites-available/{DOMAIN}\n{nginx_conf}EOF\n'
+            f'ln -sf /etc/nginx/sites-available/{DOMAIN} /etc/nginx/sites-enabled/{DOMAIN} && '
+            f'nginx -t && systemctl reload nginx; '
+            f'fi',
+        )
+
+        # 9. Verify service and HTTP responses
         run_remote(
             client,
             f'sleep 2 && systemctl is-active {SERVICE_NAME} && '
             f'curl -fsS http://127.0.0.1:{APP_PORT}/health/ && echo "" && '
             f'curl -fsS -o /dev/null -w "HTTP_INDEX=%{{http_code}}\\n" http://127.0.0.1:{APP_PORT}/ && '
-            f'curl -fsS -o /dev/null -w "HTTP_STATIC=%{{http_code}}\\n" http://127.0.0.1:{APP_PORT}/static/core/styles.css',
-        )
-        run_remote(
-            client,
-            'if command -v nginx >/dev/null 2>&1; then echo "NGINX_PRESENT=1"; nginx -v 2>&1; ls -la /etc/nginx/sites-enabled/ 2>/dev/null || true; else echo "NGINX_PRESENT=0"; fi',
-            check=False,
+            f'curl -fsS -o /dev/null -w "HTTP_STATIC=%{{http_code}}\\n" http://127.0.0.1:{APP_PORT}/static/core/styles.css && '
+            f'curl -fsS -H "Host: {DOMAIN}" -o /dev/null -w "HTTP_NGINX_DOMAIN=%{{http_code}}\\n" http://127.0.0.1/',
         )
     finally:
         client.close()
