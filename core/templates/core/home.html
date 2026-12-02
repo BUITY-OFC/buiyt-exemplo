@@ -1,217 +1,538 @@
 {% extends 'core/base.html' %}
 
-{% block title %}BUITY — Soluções Tecnológicas e Digitais{% endblock %}
+{% block title %}BUITY — Soluções Tecnológicas, Sistemas e Marketing Digital{% endblock %}
 
 {% block content %}
 <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
     <div class="container">
         <div class="hero-grid">
-            <div>
-                <span class="eyebrow">Tecnologia, criatividade e resultados</span>
-                <h1>Sistemas, Softwares e Marketing Digital para o seu negócio</h1>
+            <div data-reveal>
+                <span class="eyebrow-pill">
+                    <span class="pulse-dot"></span>
+                    Tecnologia, criatividade e resultados
+                </span>
+                <h1>Sistemas, Plataformas Digitais e Marketing para escalar o seu negócio</h1>
                 <p class="hero-subtitle">
-                    A BUITY é uma empresa brasileira de tecnologia e soluções digitais. Transformamos
-                    ideias em sistemas personalizados, plataformas web, automações e estratégias digitais
-                    que impulsionam projetos e empresas.
+                    A BUITY projeta e constrói sistemas sob medida, sites interativos de alta conversão,
+                    automações inteligentes e estratégias completas de marketing digital para empresas que exigem
+                    organização, velocidade e resultado.
                 </p>
                 <div class="hero-actions">
-                    <a href="#servicos" class="btn btn-lime btn-lg">Conhecer soluções</a>
-                    <a href="{% url 'core:auth' %}" class="btn btn-outline-dark btn-lg">Acessar área do cliente</a>
+                    <a href="{% url 'core:showcase_list' %}" class="btn btn-lime btn-lg">Testar Projetos ao Vivo</a>
+                    <a href="{% url 'core:auth' %}" class="btn btn-outline-dark btn-lg">Acessar Área do Cliente</a>
+                </div>
+
+                <div class="hero-highlights">
+                    <div class="hero-highlight-item">
+                        <strong>Sistemas Sob Medida</strong>
+                        <span>Plataformas web, delivery, clínicas e ERPs</span>
+                    </div>
+                    <div class="hero-highlight-item">
+                        <strong>Automação & APIs</strong>
+                        <span>Integrações rápidas e fluxos inteligentes</span>
+                    </div>
+                    <div class="hero-highlight-item">
+                        <strong>Marca & Performance</strong>
+                        <span>Identidade visual, redes e posicionamento</span>
+                    </div>
                 </div>
             </div>
 
-            <aside class="hero-panel">
-                <div class="hero-panel-title">Atuação BUITY</div>
+            <aside class="hero-panel" data-reveal style="--reveal-delay: 120ms;">
+                <div class="hero-panel-header">
+                    <span class="hero-panel-title">Frentes Operacionais BUITY</span>
+                    <span class="hero-panel-badge">Ecossistema Integrado</span>
+                </div>
+
                 <div class="hero-stat-list">
                     <div class="hero-stat">
-                        <strong>Desenvolvimento de Sistemas</strong>
-                        <span>Softwares personalizados, plataformas digitais e automação sob demanda.</span>
+                        <div class="hero-stat-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+                                <path d="M8 20h8M12 18v2M7 9l3 3-3 3M13 15h4"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <strong>Sistemas & Plataformas Sob Medida</strong>
+                            <span>Painéis administrativos, portais do cliente e plataformas B2B escaláveis.</span>
+                        </div>
                     </div>
+
                     <div class="hero-stat">
-                        <strong>Marketing Digital</strong>
-                        <span>Estratégia, gestão de redes, identidade visual e presença digital.</span>
+                        <div class="hero-stat-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"></path>
+                                <circle cx="12" cy="12" r="4"></circle>
+                            </svg>
+                        </div>
+                        <div>
+                            <strong>Automação & APIs Corporativas</strong>
+                            <span>Integrações via webhook, rotinas autônomas e APIs de dados com Bearer Token.</span>
+                        </div>
                     </div>
+
                     <div class="hero-stat">
-                        <strong>Governança e Clareza</strong>
-                        <span>Políticas transparentes de serviço, entrega, pagamento e privacidade.</span>
+                        <div class="hero-stat-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 17l6-6 4 4 8-8"></path>
+                                <path d="M17 7h4v4"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <strong>Marketing Digital & Identidade</strong>
+                            <span>Direção de arte, gestão de redes sociais, conteúdo estratégico e autoridade digital.</span>
+                        </div>
                     </div>
                 </div>
 
-                <div class="session-strip" title="Sessão criada automaticamente ao acessar a página">
-                    <span class="session-strip-left">
-                        <span class="status-dot"></span>
-                        <span>Sessão: <code>{{ session_id_short }}</code></span>
-                    </span>
-                    <span>Visitas: <code>{{ visit_count }}</code></span>
+                <div class="hero-panel-foot">
+                    <span>Entregas guiadas por escopo fechado, sprints e transparência contratual.</span>
                 </div>
             </aside>
         </div>
     </div>
 </section>
 
+<!-- Divisor esculpido: Hero Escuro (#060709) -> Soluções Claro (#f5f8f5) -->
+<div class="shape-divider shape-dark-to-light" aria-hidden="true">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+        <path class="shape-layer-accent" d="M0,42 C320,108 620,-8 980,58 C1180,94 1330,68 1440,30 L1440,110 L0,110 Z"></path>
+        <path class="shape-layer-main" d="M0,58 C340,116 660,8 1020,70 C1210,102 1350,82 1440,48 L1440,110 L0,110 Z"></path>
+    </svg>
+</div>
+
 <section id="servicos" class="section-light">
     <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
             <span class="section-kicker-light">Nossos Serviços</span>
-            <h2>Soluções completas e adaptáveis para cada projeto</h2>
+            <h2>Soluções completas, desenhadas para operação real</h2>
             <p>
-                Atuamos em duas frentes principais para atender pessoas, projetos e empresas que
-                desejam organizar operações, automatizar rotinas e se destacar no mercado digital.
+                Combinamos engenharia de software robusta e comunicação estratégica para eliminar gargalos
+                operacionais, estruturar canais digitais e acelerar o crescimento de empresas e projetos.
             </p>
         </div>
 
         <div class="grid-2">
-            <article class="card-light card-accent">
-                <span class="card-index-light">SOLUÇÃO 01</span>
-                <h3>Desenvolvimento de Sistemas e Softwares</h3>
+            <article class="feature-card feature-card-light" data-reveal style="--reveal-delay: 0ms;">
+                <div class="feature-card-top">
+                    <div class="card-icon-box icon-box-lime" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                            <line x1="14" y1="4" x2="10" y2="20"></line>
+                        </svg>
+                    </div>
+                    <span class="card-badge-tag">SOLUÇÃO 01 · ENGENHARIA</span>
+                </div>
+                <h3>Desenvolvimento de Sistemas e Plataformas Web</h3>
                 <p>
-                    Engenharia de software sob medida com foco em desempenho, organização e evolução contínua.
+                    Construímos sistemas proprietários do zero, projetados sob medida para a regra de negócio da sua
+                    operação, com painel intuitivo, controle de permissões e banco de dados estruturado.
                 </p>
                 <ul class="service-list">
-                    <li>Criação de sistemas personalizados</li>
-                    <li>Desenvolvimento de sites e plataformas</li>
-                    <li>Automação de processos</li>
-                    <li>Soluções digitais sob demanda</li>
+                    <li>Sistemas de gestão interna, ERPs modulares e CRMs dedicados</li>
+                    <li>Portais exclusivos de autoatendimento para clientes e parceiros</li>
+                    <li>Sites institucionais de alta velocidade, landing pages e plataformas SaaS</li>
+                    <li>Deploy em infraestrutura dedicada com backups, SSL e monitoramento</li>
                 </ul>
+                <div class="card-footer-meta">
+                    <span>Python · Django · REST · Cloud VPS</span>
+                    <a href="{% url 'core:auth' %}?modo=cadastro" class="card-cta-link">Solicitar projeto →</a>
+                </div>
             </article>
 
-            <article class="card-light card-accent">
-                <span class="card-index-light">SOLUÇÃO 02</span>
-                <h3>Marketing Digital</h3>
+            <article class="feature-card feature-card-light" data-reveal style="--reveal-delay: 90ms;">
+                <div class="feature-card-top">
+                    <div class="card-icon-box icon-box-dark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                        </svg>
+                    </div>
+                    <span class="card-badge-tag">SOLUÇÃO 02 · DADOS & AUTOMAÇÃO</span>
+                </div>
+                <h3>Automação de Processos & Integrações</h3>
                 <p>
-                    Planejamento estratégico e identidade visual para consolidar sua marca no ambiente digital.
+                    Elimine tarefas manuais repetitivas conectando sistemas, meios de pagamento, atendimento e
+                    bancos de dados por meio de fluxos automatizados e seguros.
                 </p>
                 <ul class="service-list">
-                    <li>Criação de estratégias digitais</li>
-                    <li>Gestão de redes sociais</li>
-                    <li>Criação de conteúdos e artes</li>
-                    <li>Identidade visual</li>
-                    <li>Planejamento de presença digital</li>
+                    <li>Consulta automatizada de dados cadastrais e validação empresarial</li>
+                    <li>Monitoramento e automação de rotinas administrativas e jurídicas</li>
+                    <li>Bots corporativos para Discord, WhatsApp, notificações e triagem</li>
+                    <li>Sincronização automática entre meios de pagamento, planilhas e ERPs</li>
                 </ul>
+                <div class="card-footer-meta">
+                    <span>Automações · Consultas · APIs</span>
+                    <a href="{% url 'core:solutions_hub' %}" class="card-cta-link">Testar nossas soluções →</a>
+                </div>
             </article>
+
+            <article class="feature-card feature-card-light" data-reveal style="--reveal-delay: 160ms;">
+                <div class="feature-card-top">
+                    <div class="card-icon-box icon-box-dark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 20V10"></path>
+                            <path d="M18 20V4"></path>
+                            <path d="M6 20v-4"></path>
+                        </svg>
+                    </div>
+                    <span class="card-badge-tag">SOLUÇÃO 03 · CRESCIMENTO</span>
+                </div>
+                <h3>Marketing Digital & Estratégia de Posicionamento</h3>
+                <p>
+                    Planejamento orientado por métricas para transformar alcance em autoridade de marca,
+                    gerando relacionamento consistente e oportunidades reais de negócio.
+                </p>
+                <ul class="service-list">
+                    <li>Planejamento completo de presença digital e calendário editorial</li>
+                    <li>Gestão profissional de redes sociais com linha criativa proprietária</li>
+                    <li>Roteirização, copywriting persuasivo e peças focadas em conversão</li>
+                    <li>Análise contínua de indicadores de engajamento, retenção e funil</li>
+                </ul>
+                <div class="card-footer-meta">
+                    <span>Estratégia · Conteúdo · Conversão</span>
+                    <a href="{% url 'core:auth' %}?modo=cadastro" class="card-cta-link">Agendar diagnóstico →</a>
+                </div>
+            </article>
+
+            <article class="feature-card feature-card-light" data-reveal style="--reveal-delay: 230ms;">
+                <div class="feature-card-top">
+                    <div class="card-icon-box icon-box-lime" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                            <polyline points="2 17 12 22 22 17"></polyline>
+                            <polyline points="2 12 12 17 22 12"></polyline>
+                        </svg>
+                    </div>
+                    <span class="card-badge-tag">SOLUÇÃO 04 · DESIGN & MARCA</span>
+                </div>
+                <h3>Identidade Visual & Sistemas de Interface (UI)</h3>
+                <p>
+                    Construímos marcas memoráveis e interfaces limpas que transmitem credibilidade imediata
+                    em todos os pontos de contato — do Instagram ao software da empresa.
+                </p>
+                <ul class="service-list">
+                    <li>Criação e redesign de logotipo, paleta cromática e sistema tipográfico</li>
+                    <li>Manual de identidade visual completo para aplicação digital e impressa</li>
+                    <li>Design de interfaces (UI/UX) para sistemas web, dashboards e aplicativos</li>
+                    <li>Kits visuais padronizados para apresentações comerciais e propostas</li>
+                </ul>
+                <div class="card-footer-meta">
+                    <span>Branding · Design System · UI/UX</span>
+                    <a href="{% url 'core:auth' %}?modo=cadastro" class="card-cta-link">Elevar minha marca →</a>
+                </div>
+            </article>
+        </div>
+
+        <div id="metodologia" class="process-strip" data-reveal style="--reveal-delay: 120ms;">
+            <div class="process-strip-head">
+                <span class="section-kicker-light">Metodologia BUITY</span>
+                <h3>Do alinhamento inicial ao produto em produção</h3>
+            </div>
+            <div class="process-steps">
+                <div class="process-step">
+                    <span class="process-num">01</span>
+                    <strong>Imersão & Escopo</strong>
+                    <p>Mapeamos objetivos, regras de negócio, prazos e entregáveis antes de qualquer linha de código ou arte.</p>
+                </div>
+                <div class="process-step">
+                    <span class="process-num">02</span>
+                    <strong>Arquitetura & Protótipo</strong>
+                    <p>Estruturamos fluxos, identidade visual e base tecnológica com validação direta junto ao cliente.</p>
+                </div>
+                <div class="process-step">
+                    <span class="process-num">03</span>
+                    <strong>Execução em Sprints</strong>
+                    <p>Entregas incrementais acompanhadas pela Área do Cliente, testes rigorosos e comunicação transparente.</p>
+                </div>
+                <div class="process-step">
+                    <span class="process-num">04</span>
+                    <strong>Homologação & Evolução</strong>
+                    <p>Publicação assistida, documentação clara e suporte técnico contínuo para escalar resultados.</p>
+                </div>
+            </div>
         </div>
     </div>
 </section>
 
+<!-- Divisor esculpido: Soluções Claro (#f5f8f5) -> Sobre Escuro (#0d1110) -->
+<div class="shape-divider shape-light-to-dark" aria-hidden="true">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+        <path class="shape-layer-accent" d="M0,74 L480,18 C680,-4 860,92 1140,56 L1440,16 L1440,110 L0,110 Z"></path>
+        <path class="shape-layer-main" d="M0,88 L500,34 C700,12 880,104 1160,70 L1440,34 L1440,110 L0,110 Z"></path>
+    </svg>
+</div>
+
 <section id="sobre" class="section-dark">
+    <div class="section-dark-orb" aria-hidden="true"></div>
     <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
             <span class="section-kicker-dark">Sobre a BUITY</span>
-            <h2>Transformando ideias em soluções com qualidade e compromisso</h2>
+            <h2>Transformando ideias em soluções com engenharia, clareza e compromisso</h2>
             <p>
-                Buscamos construir uma marca reconhecida pela qualidade, inovação, compromisso e
-                profissionalismo em cada trabalho realizado. Acreditamos que o futuro é construído
-                por meio de boas ideias, dedicação e tecnologia.
+                A BUITY nasceu para unir rigor técnico e visão criativa no mercado brasileiro. Construímos sistemas,
+                automações e marcas com foco em longevidade, organização operacional e parceria verdadeira em cada etapa.
             </p>
         </div>
 
         <div class="grid-3">
-            <article class="card-dark">
-                <span class="card-index-dark">01 / MISSÃO</span>
+            <article class="pillar-card" data-reveal style="--reveal-delay: 0ms;">
+                <div class="pillar-card-head">
+                    <span class="card-index-dark">01 / MISSÃO</span>
+                    <div class="pillar-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <circle cx="12" cy="12" r="6"></circle>
+                            <circle cx="12" cy="12" r="2"></circle>
+                        </svg>
+                    </div>
+                </div>
                 <h3>Nossa Missão</h3>
                 <p>
-                    Desenvolver soluções digitais que agreguem valor real e facilitem a evolução de
-                    nossos clientes.
+                    Desenvolver soluções digitais sob medida que agreguem valor mensurável, simplifiquem rotinas
+                    complexas e facilitem a evolução contínua dos nossos clientes.
                 </p>
+                <ul class="pillar-points">
+                    <li>Entregas orientadas à resolução de problemas reais</li>
+                    <li>Código limpo, seguro e preparado para crescer</li>
+                    <li>Atendimento próximo do início à pós-entrega</li>
+                </ul>
             </article>
 
-            <article class="card-dark">
-                <span class="card-index-dark">02 / VISÃO</span>
+            <article class="pillar-card pillar-card-featured" data-reveal style="--reveal-delay: 100ms;">
+                <div class="pillar-card-head">
+                    <span class="card-index-dark">02 / VISÃO</span>
+                    <div class="pillar-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </div>
+                </div>
                 <h3>Nossa Visão</h3>
                 <p>
-                    Crescer no mercado tecnológico e nos tornar uma referência em soluções digitais.
+                    Consolidar a BUITY no cenário tecnológico nacional como referência em engenharia de sistemas,
+                    APIs corporativas e posicionamento digital de alto impacto.
                 </p>
+                <ul class="pillar-points">
+                    <li>Expansão contínua de produtos e APIs proprietárias</li>
+                    <li>Excelência estética aliada à performance técnica</li>
+                    <li>Relações duradouras baseadas em confiança e resultado</li>
+                </ul>
             </article>
 
-            <article class="card-dark">
-                <span class="card-index-dark">03 / VALORES</span>
+            <article class="pillar-card" data-reveal style="--reveal-delay: 200ms;">
+                <div class="pillar-card-head">
+                    <span class="card-index-dark">03 / VALORES</span>
+                    <div class="pillar-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            <path d="m9 12 2 2 4-4"></path>
+                        </svg>
+                    </div>
+                </div>
                 <h3>Nossos Valores</h3>
-                <p>Diretrizes que sustentam cada entrega e relacionamento da BUITY:</p>
+                <p>
+                    Princípios inegociáveis que guiam cada contrato, sprint técnica, atendimento e decisão dentro da BUITY:
+                </p>
                 <div class="values-tags">
-                    <span class="tag-dark">Inovação</span>
-                    <span class="tag-dark">Transparência</span>
+                    <span class="tag-dark">Inovação Prática</span>
+                    <span class="tag-dark">Transparência Total</span>
                     <span class="tag-dark">Responsabilidade</span>
-                    <span class="tag-dark">Qualidade</span>
-                    <span class="tag-dark">Compromisso</span>
+                    <span class="tag-dark">Qualidade Técnica</span>
+                    <span class="tag-dark">Compromisso com Prazos</span>
+                </div>
+                <div class="pillar-quote">
+                    “O futuro é construído por meio de boas ideias, dedicação diária e tecnologia bem aplicada.”
                 </div>
             </article>
         </div>
     </div>
 </section>
 
+<!-- Divisor esculpido: Sobre Escuro (#0d1110) -> Políticas Branco (#ffffff) -->
+<div class="shape-divider shape-dark-to-white" aria-hidden="true">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+        <path class="shape-layer-accent" d="M0,24 C260,98 560,98 840,42 C1080,-6 1280,26 1440,68 L1440,110 L0,110 Z"></path>
+        <path class="shape-layer-main" d="M0,44 C280,112 580,106 860,56 C1100,14 1290,42 1440,82 L1440,110 L0,110 Z"></path>
+    </svg>
+</div>
+
 <section id="politicas" class="section-white">
     <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
             <span class="section-kicker-light">Termos e Políticas</span>
-            <h2>Transparência, confiança e compromisso</h2>
+            <h2>Governança clara, segurança jurídica e respeito ao cliente</h2>
             <p>
-                A BUITY preza pela transparência, responsabilidade e profissionalismo em todas as
-                relações com seus clientes. Conheça nossas diretrizes para contratação e uso dos serviços.
+                A BUITY preza pela transparência e pelo profissionalismo em todas as contratações. Conheça em
+                detalhes as diretrizes que protegem o seu projeto do orçamento à entrega final.
             </p>
         </div>
 
         <div class="grid-3">
-            <article class="card-light">
-                <span class="card-index-light">01</span>
+            <article class="policy-card" data-reveal style="--reveal-delay: 0ms;">
+                <div class="policy-card-top">
+                    <div class="policy-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                    </div>
+                    <span class="policy-pill">01 · Escopo Formal</span>
+                </div>
                 <h3>Termos de Serviço</h3>
-                <p>Condições gerais para contratação e utilização dos serviços da BUITY.</p>
+                <p>Condições gerais para contratação, execução técnica e uso das soluções e APIs fornecidas pela BUITY.</p>
+                <ul class="policy-checklist">
+                    <li>Proposta comercial com escopo e requisitos documentados</li>
+                    <li>Definição clara de responsabilidades e propriedade intelectual</li>
+                    <li>Uso ético e autenticado de plataformas e tokens de API</li>
+                </ul>
             </article>
 
-            <article class="card-light">
-                <span class="card-index-light">02</span>
+            <article class="policy-card" data-reveal style="--reveal-delay: 70ms;">
+                <div class="policy-card-top">
+                    <div class="policy-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </div>
+                    <span class="policy-pill">02 · Conformidade LGPD</span>
+                </div>
                 <h3>Política de Privacidade</h3>
-                <p>Informações sobre coleta, utilização, armazenamento e proteção de dados pessoais.</p>
+                <p>Diretrizes rigorosas sobre coleta mínima, tratamento, sigilo e proteção de dados pessoais e empresariais.</p>
+                <ul class="policy-checklist">
+                    <li>Confidencialidade absoluta sobre regras de negócio e acessos</li>
+                    <li>Armazenamento seguro com controle estrito de credenciais</li>
+                    <li>Zero compartilhamento indevido de informações com terceiros</li>
+                </ul>
             </article>
 
-            <article class="card-light">
-                <span class="card-index-light">03</span>
+            <article class="policy-card" data-reveal style="--reveal-delay: 140ms;">
+                <div class="policy-card-top">
+                    <div class="policy-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                            <line x1="2" y1="10" x2="22" y2="10"></line>
+                        </svg>
+                    </div>
+                    <span class="policy-pill">03 · Financeiro Claro</span>
+                </div>
                 <h3>Política de Pagamento</h3>
-                <p>Condições, métodos e procedimentos relacionados aos pagamentos.</p>
+                <p>Regras transparentes sobre modalidades de quitação, parcelamento por marcos e faturamento recorrente.</p>
+                <ul class="policy-checklist">
+                    <li>Suporte a PIX corporativo, boleto registrado e transferência</li>
+                    <li>Cronograma financeiro vinculado às etapas acordadas</li>
+                    <li>Comprovantes e histórico centralizados na Área do Cliente</li>
+                </ul>
             </article>
 
-            <article class="card-light">
-                <span class="card-index-light">04</span>
+            <article class="policy-card" data-reveal style="--reveal-delay: 210ms;">
+                <div class="policy-card-top">
+                    <div class="policy-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="1 4 1 10 7 10"></polyline>
+                            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                        </svg>
+                    </div>
+                    <span class="policy-pill">04 · Garantia Contratual</span>
+                </div>
                 <h3>Política de Reembolso</h3>
-                <p>Regras e condições aplicáveis às solicitações de reembolso.</p>
+                <p>Critérios objetivos e justos aplicáveis a solicitações de estorno total ou parcial conforme o estágio da obra.</p>
+                <ul class="policy-checklist">
+                    <li>Avaliação proporcional às etapas ainda não executadas</li>
+                    <li>Análise documentada em canal oficial com prazo definido</li>
+                    <li>Proteção mútua para serviços sob demanda já homologados</li>
+                </ul>
             </article>
 
-            <article class="card-light">
-                <span class="card-index-light">05</span>
+            <article class="policy-card" data-reveal style="--reveal-delay: 280ms;">
+                <div class="policy-card-top">
+                    <div class="policy-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="15" y1="9" x2="9" y2="15"></line>
+                            <line x1="9" y1="9" x2="15" y2="15"></line>
+                        </svg>
+                    </div>
+                    <span class="policy-pill">05 · Rescisão Segura</span>
+                </div>
                 <h3>Política de Cancelamento</h3>
-                <p>Diretrizes para cancelamentos de serviços e projetos em andamento.</p>
+                <p>Procedimentos para encerramento ou pausa de projetos em andamento e planos mensais sem burocracia oculta.</p>
+                <ul class="policy-checklist">
+                    <li>Comunicação prévia formalizada pelo portal ou canal oficial</li>
+                    <li>Entrega organizada dos artefatos já quitados até a data</li>
+                    <li>Encerramento limpo de acessos, webhooks e integrações</li>
+                </ul>
             </article>
 
-            <article class="card-light">
-                <span class="card-index-light">06</span>
+            <article class="policy-card" data-reveal style="--reveal-delay: 350ms;">
+                <div class="policy-card-top">
+                    <div class="policy-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                    </div>
+                    <span class="policy-pill">06 · Sprints & Homologação</span>
+                </div>
                 <h3>Política de Entrega</h3>
-                <p>Informações sobre prazos, processos e disponibilização dos serviços contratados.</p>
+                <p>Padrão de qualidade para prazos, validações intermediárias, deploy assistido e disponibilização final.</p>
+                <ul class="policy-checklist">
+                    <li>Cronograma visível em tempo real no painel do cliente</li>
+                    <li>Janela dedicada para testes, revisões e ajustes finos</li>
+                    <li>Repasse completo de credenciais, manuais e código acordado</li>
+                </ul>
             </article>
         </div>
 
-        <div class="policy-notice">
-            <strong>Importante:</strong> Antes de contratar qualquer serviço, recomendamos a leitura
-            atenta das nossas políticas para compreender seus direitos, deveres e condições estabelecidas
-            pela empresa. Em caso de dúvidas, nossa equipe está disponível para esclarecimentos.
+        <div class="policy-notice" data-reveal>
+            <div class="policy-notice-icon" aria-hidden="true">!</div>
+            <div>
+                <strong>Importante:</strong> Antes de contratar qualquer serviço, recomendamos a leitura atenta das
+                nossas políticas para compreender seus direitos, deveres e condições estabelecidas pela BUITY.
+                Nossa equipe permanece à disposição na Área do Cliente para esclarecer qualquer cláusula.
+            </div>
         </div>
     </div>
 </section>
+
+<!-- Divisor esculpido: Políticas Branco (#ffffff) -> CTA Forest (#17211c) -->
+<div class="shape-divider shape-white-to-forest" aria-hidden="true">
+    <svg viewBox="0 0 1440 105" preserveAspectRatio="none">
+        <path class="shape-layer-accent" d="M0,64 C360,4 760,108 1160,34 C1290,10 1385,22 1440,38 L1440,105 L0,105 Z"></path>
+        <path class="shape-layer-main" d="M0,78 C370,22 770,118 1170,50 C1300,28 1390,38 1440,54 L1440,105 L0,105 Z"></path>
+    </svg>
+</div>
 
 <section class="section-forest">
     <div class="container">
-        <div class="cta-row">
+        <div class="cta-row" data-reveal>
             <div class="cta-copy">
-                <span class="section-kicker-dark">Área do cliente</span>
-                <h2>Descubra como as soluções da BUITY potencializam o seu negócio</h2>
+                <span class="section-kicker-dark">Portal Exclusivo do Cliente</span>
+                <h2>Acompanhe projetos, solicite serviços e integre nossas APIs em um só lugar</h2>
                 <p>
-                    Acesse sua conta ou realize seu cadastro em uma única página para acompanhar
-                    projetos, solicitações e entregas digitais.
+                    Crie sua conta ou acesse seu painel exclusivo de cliente para acompanhar sprints em andamento,
+                    faturas, chamados técnicos e documentação das APIs BUITY.
                 </p>
             </div>
             <div class="hero-actions">
-                <a href="{% url 'core:auth' %}?modo=cadastro" class="btn btn-lime btn-lg">Criar conta</a>
-                <a href="{% url 'core:auth' %}?modo=login" class="btn btn-outline-dark btn-lg">Entrar</a>
+                <a href="{% url 'core:auth' %}?modo=cadastro" class="btn btn-lime btn-lg">Criar conta agora</a>
+                <a href="{% url 'core:auth' %}?modo=login" class="btn btn-outline-dark btn-lg">Entrar na conta</a>
             </div>
         </div>
     </div>
 </section>
+
+<!-- Divisor esculpido: CTA Forest (#17211c) -> Footer (#060709) -->
+<div class="shape-divider shape-forest-to-dark" aria-hidden="true">
+    <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+        <path class="shape-layer-main" d="M0,18 C480,72 960,-12 1440,42 L1440,70 L0,70 Z"></path>
+    </svg>
+</div>
 {% endblock %}

@@ -1,0 +1,422 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área do Cliente — BUITY</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'core/eagle-buity-symbol-2026.svg' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'core/styles.css' %}">
+</head>
+<body class="dash-body client-portal-body">
+    <div class="dash-shell">
+        <aside class="dash-sidebar client-sidebar" aria-label="Menu da Área do Cliente">
+            <div class="dash-brand-block">
+                <a href="{% url 'core:home' %}" class="brand">
+                    <img src="{% static 'core/eagle-buity-symbol-2026.svg' %}" alt="Águia BUITY" class="brand-logo">
+                    <span>BUITY</span>
+                </a>
+                <span class="portal-role-chip">ÁREA DO CLIENTE</span>
+            </div>
+
+            <nav class="dash-nav">
+                <div class="dash-nav-group">
+                    <span class="dash-nav-label">Atendimento Direto</span>
+                    <ul>
+                        <li>
+                            <a href="{% url 'core:client_portal' %}" class="dash-nav-link {% if active_view == 'chat_principal' %}is-active{% endif %}">
+                                <span>Chat com Atendente</span>
+                                <span id="clientMainUnread" class="nav-mini-badge" hidden>0</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="dash-nav-group">
+                    <span class="dash-nav-label">Minhas Tarefas & Suporte</span>
+                    <ul id="clientSidebarTasks">
+                        {% for t in tasks %}
+                            <li>
+                                <a href="{% url 'core:client_task_detail' t.id %}" class="dash-nav-link {% if active_task and active_task.id == t.id %}is-active{% endif %}">
+                                    <span class="sidebar-task-title">
+                                        <small class="sidebar-task-code">{{ t.code }}</small>
+                                        {{ t.title }}
+                                    </span>
+                                    {% if not t.seen_by_client %}
+                                        <span class="nav-mini-badge">NOVA</span>
+                                    {% endif %}
+                                </a>
+                            </li>
+                        {% empty %}
+                            <li class="sidebar-empty-hint" id="noTasksHint">
+                                Assim que fechar um projeto ou suporte no chat, sua sessão aparecerá aqui na hora.
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="dash-nav-group">
+                    <span class="dash-nav-label">Preferências</span>
+                    <ul>
+                        <li>
+                            <a href="{% url 'core:client_account' %}" class="dash-nav-link {% if active_view == 'conta' %}is-active{% endif %}">
+                                <span>Meus Dados</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="dash-sidebar-footer">
+                <div class="dash-user-card">
+                    <strong>{{ client.name }}</strong>
+                    {% if client.company %}<span>{{ client.company }}</span>{% endif %}
+                    <span>{{ client.email }}</span>
+                </div>
+                <div class="dash-sidebar-actions">
+                    <a href="{% url 'core:home' %}" class="dash-foot-link">Site</a>
+                    <a href="{% url 'core:logout' %}" class="dash-foot-link dash-foot-logout">Sair</a>
+                </div>
+            </div>
+        </aside>
+
+        <div class="dash-workspace">
+            <header class="dash-topbar">
+                <div>
+                    {% if active_view == 'chat_principal' %}
+                        <span class="dash-breadcrumb">Portal do Cliente / Atendimento em Tempo Real</span>
+                        <h1>Atendimento BUITY</h1>
+                    {% elif active_view == 'tarefa' %}
+                        <span class="dash-breadcrumb">Portal do Cliente / {{ active_task.kind_label }} / {{ active_task.code }}</span>
+                        <h1>{{ active_task.title }}</h1>
+                    {% else %}
+                        <span class="dash-breadcrumb">Portal do Cliente / Conta</span>
+                        <h1>Meus Dados Cadastrais</h1>
+                    {% endif %}
+                </div>
+
+                <div class="dash-topbar-right">
+                    <span class="live-status-indicator">
+                        <span class="pulse-dot"></span>
+                        Atendimento Online em Tempo Real
+                    </span>
+                </div>
+            </header>
+
+            <main class="dash-content">
+                <div id="liveTaskToast" class="portal-alert-success" hidden></div>
+
+                {% if active_view == 'chat_principal' %}
+                    <section class="chat-panel-card">
+                        <div class="chat-panel-header">
+                            <div>
+                                <h2>Canal Direto com Atendente</h2>
+                                <p>Converse sobre criação de sistemas, planos sem limites de requisição ou solicite suporte. Quando fecharmos uma demanda, ela aparecerá automaticamente no seu menu ao lado.</p>
+                            </div>
+                        </div>
+
+                        <div class="chat-quick-prompts">
+                            <button type="button" class="quick-prompt-btn" data-prompt="Olá! Quero orçar a criação de um site / sistema sob medida.">Criar um site ou sistema</button>
+                            <button type="button" class="quick-prompt-btn" data-prompt="Olá! Quero contratar o uso sem limites de requisição das soluções de consulta.">Liberar consultas sem limites</button>
+                            <button type="button" class="quick-prompt-btn" data-prompt="Olá! Preciso de suporte técnico em um projeto.">Solicitar suporte técnico</button>
+                        </div>
+
+                        <div id="chatStream" class="chat-stream" data-task-id="">
+                            {% for m in chat_messages %}
+                                <div class="chat-bubble-row role-{{ m.sender_role }}" data-msg-id="{{ m.id }}">
+                                    <div class="chat-bubble">
+                                        <div class="chat-bubble-meta">
+                                            <strong>{{ m.sender_name }}</strong>
+                                            <span>{{ m.created_at|date:"H:i" }}</span>
+                                        </div>
+                                        <p>{{ m.content }}</p>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        <form id="chatSendForm" class="chat-composer" method="post" action="{% url 'core:client_send_message' %}">
+                            {% csrf_token %}
+                            <input
+                                id="chatInput"
+                                type="text"
+                                name="content"
+                                class="chat-input"
+                                placeholder="Digite sua mensagem para o atendente e pressione Enter..."
+                                autocomplete="off"
+                                required
+                            >
+                            <button type="submit" class="btn btn-lime">Enviar agora</button>
+                        </form>
+                    </section>
+
+                {% elif active_view == 'tarefa' %}
+                    <section class="panel-box task-overview-box">
+                        <div class="panel-box-head">
+                            <div>
+                                <span class="card-index-light">{{ active_task.code }} · {{ active_task.kind_label }}</span>
+                                <h2>Detalhes e Andamento da Sessão</h2>
+                            </div>
+                            <span id="liveTaskStatusBadge" class="pill pill-{{ active_task.badge_class }}">{{ active_task.status_label }}</span>
+                        </div>
+
+                        <p id="liveTaskDescription" class="project-meta" style="font-size: 0.95rem; color: var(--text-on-light);">
+                            {{ active_task.description }}
+                        </p>
+
+                        <div class="task-info-strip">
+                            <div>
+                                <span>Condição / Valor</span>
+                                <strong id="liveTaskValue">{{ active_task.agreed_value }}</strong>
+                            </div>
+                            <div>
+                                <span>Prazo / Previsão</span>
+                                <strong id="liveTaskDeadline">{{ active_task.deadline }}</strong>
+                            </div>
+                            <div>
+                                <span>Progresso da Entrega</span>
+                                <strong id="liveTaskProgressLabel">{{ active_task.progress }}%</strong>
+                            </div>
+                        </div>
+
+                        <div class="progress-track" style="margin-top: 0.85rem;">
+                            <div id="liveTaskProgressBar" class="progress-fill" style="width: {{ active_task.progress }}%;"></div>
+                        </div>
+                    </section>
+
+                    <section class="chat-panel-card">
+                        <div class="chat-panel-header">
+                            <div>
+                                <h2>Chat Exclusivo desta Sessão ({{ active_task.code }})</h2>
+                                <p>Converse em tempo real especificamente sobre "{{ active_task.title }}" com o especialista responsável.</p>
+                            </div>
+                        </div>
+
+                        <div id="chatStream" class="chat-stream" data-task-id="{{ active_task.id }}">
+                            {% for m in chat_messages %}
+                                <div class="chat-bubble-row role-{{ m.sender_role }}" data-msg-id="{{ m.id }}">
+                                    <div class="chat-bubble">
+                                        <div class="chat-bubble-meta">
+                                            <strong>{{ m.sender_name }}</strong>
+                                            <span>{{ m.created_at|date:"H:i" }}</span>
+                                        </div>
+                                        <p>{{ m.content }}</p>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        <form id="chatSendForm" class="chat-composer" method="post" action="{% url 'core:client_send_message' %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="task_id" value="{{ active_task.id }}">
+                            <input
+                                id="chatInput"
+                                type="text"
+                                name="content"
+                                class="chat-input"
+                                placeholder="Escreva uma mensagem sobre {{ active_task.code }}..."
+                                autocomplete="off"
+                                required
+                            >
+                            <button type="submit" class="btn btn-lime">Enviar</button>
+                        </form>
+                    </section>
+
+                {% elif active_view == 'conta' %}
+                    {% if saved %}
+                        <div class="portal-alert-success">
+                            <span class="pulse-dot"></span>
+                            <strong>Seus dados cadastrais foram atualizados com sucesso.</strong>
+                        </div>
+                    {% endif %}
+                    <section class="panel-box" style="max-width: 640px;">
+                        <div class="panel-box-head">
+                            <h2>Perfil do Cliente</h2>
+                        </div>
+                        <form method="post" action="{% url 'core:client_account' %}">
+                            {% csrf_token %}
+                            <div class="form-group">
+                                <label for="c_name">Nome completo</label>
+                                <input id="c_name" name="name" type="text" class="form-control" value="{{ client.name }}" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="c_comp">Empresa ou Projeto</label>
+                                <input id="c_comp" name="company" type="text" class="form-control" value="{{ client.company }}" placeholder="Opcional">
+                            </div>
+                            <div class="form-group">
+                                <label for="c_phone">WhatsApp / Telefone</label>
+                                <input id="c_phone" name="phone" type="text" class="form-control" value="{{ client.phone }}" placeholder="(00) 00000-0000">
+                            </div>
+                            <div class="form-group">
+                                <label>E-mail de acesso</label>
+                                <input type="email" class="form-control" value="{{ client.email }}" disabled>
+                            </div>
+                            <button type="submit" class="btn btn-lime">Salvar alterações</button>
+                        </form>
+                    </section>
+                {% endif %}
+            </main>
+        </div>
+    </div>
+
+    <script>
+    (function () {
+        const stream = document.getElementById('chatStream');
+        const form = document.getElementById('chatSendForm');
+        const input = document.getElementById('chatInput');
+        const sidebarTasksEl = document.getElementById('clientSidebarTasks');
+        const toastEl = document.getElementById('liveTaskToast');
+        const activeTaskId = stream ? (stream.getAttribute('data-task-id') || '') : '';
+
+        function esc(str) {
+            const d = document.createElement('div');
+            d.textContent = str;
+            return d.innerHTML;
+        }
+
+        function getLastMsgId() {
+            if (!stream) return 0;
+            const rows = stream.querySelectorAll('[data-msg-id]');
+            if (!rows.length) return 0;
+            return parseInt(rows[rows.length - 1].getAttribute('data-msg-id'), 10) || 0;
+        }
+
+        function scrollBottom() {
+            if (stream) stream.scrollTop = stream.scrollHeight;
+        }
+        scrollBottom();
+
+        function appendMessage(m) {
+            if (!stream || stream.querySelector('[data-msg-id="' + m.id + '"]')) return;
+            const row = document.createElement('div');
+            row.className = 'chat-bubble-row role-' + m.sender_role;
+            row.setAttribute('data-msg-id', m.id);
+            row.innerHTML =
+                '<div class="chat-bubble">' +
+                    '<div class="chat-bubble-meta"><strong>' + esc(m.sender_name) + '</strong><span>' + esc(m.time) + '</span></div>' +
+                    '<p>' + esc(m.content) + '</p>' +
+                '</div>';
+            stream.appendChild(row);
+            scrollBottom();
+        }
+
+        let knownTaskIds = new Set(
+            Array.from(document.querySelectorAll('#clientSidebarTasks a')).map(function (a) { return a.getAttribute('href'); })
+        );
+
+        function renderSidebarTasks(tasks) {
+            if (!sidebarTasksEl) return;
+            if (!tasks.length) return;
+
+            let newDetected = null;
+            tasks.forEach(function (t) {
+                if (!knownTaskIds.has(t.url)) {
+                    knownTaskIds.add(t.url);
+                    newDetected = t;
+                }
+            });
+
+            sidebarTasksEl.innerHTML = tasks.map(function (t) {
+                const isActive = String(t.id) === String(activeTaskId);
+                let badge = '';
+                if (!t.seen_by_client && !isActive) {
+                    badge = '<span class="nav-mini-badge">NOVA</span>';
+                } else if (t.unread_count > 0 && !isActive) {
+                    badge = '<span class="nav-mini-badge">' + t.unread_count + '</span>';
+                }
+                return (
+                    '<li>' +
+                        '<a href="' + t.url + '" class="dash-nav-link ' + (isActive ? 'is-active' : '') + '">' +
+                            '<span class="sidebar-task-title"><small class="sidebar-task-code">' + esc(t.code) + '</small>' + esc(t.title) + '</span>' +
+                            badge +
+                        '</a>' +
+                    '</li>'
+                );
+            }).join('');
+
+            if (newDetected && toastEl) {
+                toastEl.hidden = false;
+                toastEl.innerHTML =
+                    '<span class="pulse-dot"></span>' +
+                    '<strong>Nova sessão liberada pelo atendente: [' + esc(newDetected.code) + '] ' + esc(newDetected.title) + ' — <a href="' + newDetected.url + '" style="text-decoration:underline;color:#fff;">Abrir agora →</a></strong>';
+            }
+        }
+
+        function updateActiveTaskLive(taskData) {
+            if (!taskData) return;
+            const badge = document.getElementById('liveTaskStatusBadge');
+            const desc = document.getElementById('liveTaskDescription');
+            const val = document.getElementById('liveTaskValue');
+            const due = document.getElementById('liveTaskDeadline');
+            const progLbl = document.getElementById('liveTaskProgressLabel');
+            const progBar = document.getElementById('liveTaskProgressBar');
+
+            if (badge) {
+                badge.textContent = taskData.status_label;
+                badge.className = 'pill pill-' + taskData.badge_class;
+            }
+            if (desc) desc.textContent = taskData.description;
+            if (val) val.textContent = taskData.agreed_value;
+            if (due) due.textContent = taskData.deadline;
+            if (progLbl) progLbl.textContent = taskData.progress + '%';
+            if (progBar) progBar.style.width = taskData.progress + '%';
+        }
+
+        async function pollSync() {
+            try {
+                const params = new URLSearchParams({ after_id: String(getLastMsgId()) });
+                if (activeTaskId) params.set('task_id', activeTaskId);
+                const res = await fetch("{% url 'core:client_sync_api' %}?" + params.toString(), {
+                    headers: { 'Accept': 'application/json' }
+                });
+                if (!res.ok) return;
+                const data = await res.json();
+                (data.messages || []).forEach(appendMessage);
+                renderSidebarTasks(data.tasks || []);
+                if (data.active_task) updateActiveTaskLive(data.active_task);
+
+                const mainBadge = document.getElementById('clientMainUnread');
+                if (mainBadge) {
+                    if (data.main_unread > 0 && activeTaskId) {
+                        mainBadge.hidden = false;
+                        mainBadge.textContent = data.main_unread;
+                    } else {
+                        mainBadge.hidden = true;
+                    }
+                }
+            } catch (e) {}
+        }
+
+        if (form && input) {
+            form.addEventListener('submit', async function (ev) {
+                ev.preventDefault();
+                const text = input.value.trim();
+                if (!text) return;
+                const fd = new FormData(form);
+                input.value = '';
+                try {
+                    const res = await fetch(form.action, { method: 'POST', body: fd });
+                    if (res.ok) {
+                        const payload = await res.json();
+                        if (payload.message) appendMessage(payload.message);
+                    }
+                } catch (e) {}
+            });
+        }
+
+        document.querySelectorAll('.quick-prompt-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                if (!input) return;
+                input.value = btn.getAttribute('data-prompt');
+                input.focus();
+            });
+        });
+
+        setInterval(pollSync, 2000);
+    })();
+    </script>
+</body>
+</html>

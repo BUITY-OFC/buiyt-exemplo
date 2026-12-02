@@ -18,6 +18,7 @@ SERVICE_NAME = os.environ.get('SERVICE_NAME', 'buity')
 API_SERVICE_NAME = os.environ.get('API_SERVICE_NAME', 'buity-api')
 BUITY_API_TOKEN = os.environ.get('BUITY_API_TOKEN', 'buitytoken')
 BUITY_CNPJ_DB = os.environ.get('BUITY_CNPJ_DB', '/root/cnpj/cnpj2026.sqlite')
+BUITY_PROCESSOS_URL = os.environ.get('BUITY_PROCESSOS_URL', 'http://localhost:1284/processos')
 
 
 def run_remote(client, command, check=True):
@@ -121,6 +122,9 @@ Type=simple
 User=root
 WorkingDirectory={REMOTE_DIR}
 EnvironmentFile={REMOTE_DIR}/.env
+Environment=BUITY_PROCESSOS_URL={BUITY_PROCESSOS_URL}
+Environment=BUITY_CNPJ_API_URL=http://127.0.0.1:{API_PORT}/cnpj
+Environment=BUITY_API_TOKEN={BUITY_API_TOKEN}
 ExecStart={REMOTE_DIR}/.venv/bin/gunicorn --workers 3 --bind 0.0.0.0:{APP_PORT} config.wsgi:application
 Restart=always
 RestartSec=3
@@ -129,7 +133,7 @@ RestartSec=3
 WantedBy=multi-user.target
 """
         api_unit_content = f"""[Unit]
-Description=BUITY CNPJ API (Flask/Gunicorn)
+Description=BUITY CNPJ & Processos API (Flask/Gunicorn)
 After=network.target
 
 [Service]
@@ -137,10 +141,12 @@ Type=simple
 User=root
 WorkingDirectory={REMOTE_DIR}
 Environment=BUITY_CNPJ_DB={BUITY_CNPJ_DB}
+Environment=BUITY_PROCESSOS_URL={BUITY_PROCESSOS_URL}
+Environment=BUITY_PROCESSOS_TIMEOUT=90
 Environment=BUITY_API_TOKEN={BUITY_API_TOKEN}
 Environment=BUITY_RATE_LIMIT=10
 Environment=BUITY_RATE_WINDOW=60
-ExecStart={REMOTE_DIR}/.venv/bin/gunicorn --workers 1 --threads 8 --timeout 60 --bind 0.0.0.0:{API_PORT} buity_api:app
+ExecStart={REMOTE_DIR}/.venv/bin/gunicorn --workers 1 --threads 8 --timeout 120 --bind 0.0.0.0:{API_PORT} buity_api:app
 Restart=always
 RestartSec=3
 
@@ -178,6 +184,7 @@ WantedBy=multi-user.target
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 120s;
     }}
 
     location / {{
@@ -199,6 +206,7 @@ WantedBy=multi-user.target
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 120s;
     }}
 }}
 """
@@ -221,6 +229,8 @@ WantedBy=multi-user.target
             f'curl -fsS http://127.0.0.1:{API_PORT}/health && echo "" && '
             f'curl -s -o /dev/null -w "API_NO_TOKEN=%{{http_code}}\\n" http://127.0.0.1:{API_PORT}/cnpj?cnpj=07575096000165 && '
             f'curl -s -H "Authorization: Bearer {BUITY_API_TOKEN}" -o /dev/null -w "API_WITH_TOKEN=%{{http_code}}\\n" http://127.0.0.1:{API_PORT}/cnpj?cnpj=07575096000165 && '
+            f'curl -s -o /dev/null -w "PROCESSOS_NO_TOKEN=%{{http_code}}\\n" http://127.0.0.1:{API_PORT}/processos?cpfOuCnpj=07575096000165 && '
+            f'curl -s -H "Authorization: Bearer {BUITY_API_TOKEN}" -o /dev/null -w "PROCESSOS_WITH_TOKEN=%{{http_code}}\\n" http://127.0.0.1:{API_PORT}/processos?cpfOuCnpj=07575096000165 && '
             f'curl -s -H "Host: {DOMAIN}" -H "Authorization: Bearer {BUITY_API_TOKEN}" -o /dev/null -w "PROXY_PATH_API=%{{http_code}}\\n" http://127.0.0.1/api/cnpj?cnpj=07575096000165 && '
             f'curl -s -H "Host: {API_DOMAIN}" -H "Authorization: Bearer {BUITY_API_TOKEN}" -o /dev/null -w "PROXY_SUBDOMAIN_API=%{{http_code}}\\n" http://127.0.0.1/cnpj?cnpj=07575096000165',
         )

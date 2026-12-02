@@ -1,0 +1,63 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Blog BUITY — Tecnologia, Consultas Corporativas e Sistemas{% endblock %}
+
+{% block meta_head %}
+<meta name="description" content="Artigos oficiais da BUITY sobre consulta processual CNJ, consulta de CNPJ via API, sistemas personalizados e presença digital.">
+{% endblock %}
+
+{% block content %}
+<section class="hero showcase-hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container">
+        <div class="showcase-hero-inner" data-reveal>
+            <span class="eyebrow-pill">
+                <span class="pulse-dot"></span>
+                Conteúdo & Engenharia BUITY
+            </span>
+            <h1>Blog Oficial da BUITY</h1>
+            <p class="hero-subtitle">
+                Guias práticos sobre automação empresarial, consulta processual, integração de dados de CNPJ,
+                engenharia de sistemas sob medida e posicionamento digital.
+            </p>
+        </div>
+    </div>
+</section>
+
+<div class="shape-divider shape-dark-to-light" aria-hidden="true">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+        <path class="shape-layer-accent" d="M0,42 C320,108 620,-8 980,58 C1180,94 1330,68 1440,30 L1440,110 L0,110 Z"></path>
+        <path class="shape-layer-main" d="M0,58 C340,116 660,8 1020,70 C1210,102 1350,82 1440,48 L1440,110 L0,110 Z"></path>
+    </svg>
+</div>
+
+<section class="section-light">
+    <div class="container">
+        <div class="showcase-grid">
+            {% for post in posts %}
+                <article class="blog-card" data-reveal>
+                    <a href="{% url 'core:blog_detail' post.slug %}" class="blog-cover-link">
+                        <img src="{% static post.cover_static %}" alt="{{ post.title }}" class="blog-cover-img">
+                    </a>
+                    <div class="blog-card-body">
+                        <div class="showcase-card-meta">
+                            <span class="showcase-cat">{{ post.category }}</span>
+                            <span class="blog-meta-date">{{ post.date }} · {{ post.read_time }}</span>
+                        </div>
+                        <h2>
+                            <a href="{% url 'core:blog_detail' post.slug %}">{{ post.title }}</a>
+                        </h2>
+                        <p>{{ post.excerpt }}</p>
+                        <div class="showcase-card-footer">
+                            <a href="{% url 'core:blog_detail' post.slug %}" class="btn btn-dark btn-full">
+                                Ler artigo completo →
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

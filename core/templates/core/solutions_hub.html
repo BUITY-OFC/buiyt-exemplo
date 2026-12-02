@@ -1,0 +1,86 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Soluções & Consultas em Tempo Real — BUITY{% endblock %}
+
+{% block content %}
+<section class="hero showcase-hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container">
+        <div class="showcase-hero-inner" data-reveal>
+            <span class="eyebrow-pill">
+                <span class="pulse-dot"></span>
+                Soluções & Dados BUITY
+            </span>
+            <h1>Ferramentas de consulta online e APIs prontas para o seu negócio</h1>
+            <p class="hero-subtitle">
+                Experimente gratuitamente nossas ferramentas públicas de Consulta Processual (CNJ) e Consulta Cadastral
+                de CNPJ com proteção de privacidade ativa, consulte a documentação técnica e contrate acesso corporativo
+                sem limites diretamente com nossa equipe.
+            </p>
+        </div>
+    </div>
+</section>
+
+<div class="shape-divider shape-dark-to-light" aria-hidden="true">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+        <path class="shape-layer-accent" d="M0,42 C320,108 620,-8 980,58 C1180,94 1330,68 1440,30 L1440,110 L0,110 Z"></path>
+        <path class="shape-layer-main" d="M0,58 C340,116 660,8 1020,70 C1210,102 1350,82 1440,48 L1440,110 L0,110 Z"></path>
+    </svg>
+</div>
+
+<section class="section-light">
+    <div class="container">
+        <div class="grid-2">
+            {% for sol in solutions %}
+                <article class="feature-card" data-reveal>
+                    <div class="feature-card-top">
+                        <span class="card-badge-tag">{{ sol.kicker }}</span>
+                        <span class="showcase-live-pill">● {{ sol.badge }}</span>
+                    </div>
+                    <h2>{{ sol.title }}</h2>
+                    <p style="margin-top: 0.5rem;">{{ sol.summary }}</p>
+
+                    <div class="solution-sample-strip">
+                        <span>Exemplo para teste imediato:</span>
+                        <code>{{ sol.sample }}</code>
+                    </div>
+
+                    <div class="card-footer-meta" style="margin-top: auto;">
+                        <span> Ferramenta Web + Documentação REST</span>
+                        <a href="{% url sol.url_name %}?{% if sol.slug == 'consulta-processual' %}numero{% else %}cnpj{% endif %}={{ sol.sample }}" class="btn btn-lime">
+                            Abrir subsite da solução →
+                        </a>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<div class="shape-divider shape-light-to-dark" aria-hidden="true">
+    <svg viewBox="0 0 1440 105" preserveAspectRatio="none">
+        <path class="shape-layer-accent" d="M0,64 C360,4 760,108 1160,34 C1290,10 1385,22 1440,38 L1440,105 L0,105 Z"></path>
+        <path class="shape-layer-main" d="M0,78 C370,22 770,118 1170,50 C1300,28 1390,38 1440,54 L1440,105 L0,105 Z"></path>
+    </svg>
+</div>
+
+<section class="section-dark">
+    <div class="container">
+        <div class="cta-row" data-reveal>
+            <div class="cta-copy">
+                <span class="section-kicker-dark">Alta Volumetria & Integração Dedicada</span>
+                <h2>Precisa integrar sem limite de requisições por minuto?</h2>
+                <p>
+                    Entre na sua conta BUITY e fale em tempo real pelo chat com nosso atendimento para liberar acesso
+                    corporativo ilimitado sob medida para o seu sistema.
+                </p>
+            </div>
+            <div class="hero-actions">
+                <a href="{% url 'core:contact_unlimited' %}?plano=corporativo" class="btn btn-lime btn-lg">
+                    Falar com atendente no painel
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

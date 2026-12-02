@@ -3,11 +3,15 @@
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import sqlite3
 import threading
 import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from collections import defaultdict, deque
 from functools import wraps
 from pathlib import Path
@@ -16,6 +20,11 @@ from typing import Any
 from flask import Flask, g, jsonify, request
 
 DATABASE = Path(os.environ.get('BUITY_CNPJ_DB', '/root/cnpj/cnpj2026.sqlite'))
+PROCESSOS_UPSTREAM_URL = os.environ.get(
+    'BUITY_PROCESSOS_URL',
+    'http://217.216.86.100:1284/processos',
+)
+PROCESSOS_TIMEOUT = float(os.environ.get('BUITY_PROCESSOS_TIMEOUT', '90'))
 HOST = os.environ.get('BUITY_API_HOST', '0.0.0.0')
 PORT = int(os.environ.get('BUITY_API_PORT', '6173'))
 PUBLIC_BEARER_TOKEN = os.environ.get('BUITY_API_TOKEN', 'buitytoken')
@@ -256,6 +265,50 @@ def buscar_razao(conexao: sqlite3.Connection, nome: str) -> list[dict[str, Any]]
     ]
 
 
+def consultar_processos_upstream(
+    cpf_ou_cnpj: str,
+    extra_params: dict[str, str] | None = None,
+) -> tuple[Any, int]:
+    upstream_base = os.environ.get('BUITY_PROCESSOS_URL', PROCESSOS_UPSTREAM_URL).strip()
+    timeout = float(os.environ.get('BUITY_PROCESSOS_TIMEOUT', str(PROCESSOS_TIMEOUT)))
+
+    params: dict[str, str] = {'cpfOuCnpj': cpf_ou_cnpj}
+    if extra_params:
+        for k, v in extra_params.items():
+            if k not in ('cpfOuCnpj', 'documento', 'cpf', 'cnpj') and v is not None:
+                params[k] = v
+
+    separador = '&' if '?' in upstream_base else '?'
+    url = f'{upstream_base}{separador}{urllib.parse.urlencode(params)}'
+    req = urllib.request.Request(
+        url,
+        headers={
+            'Accept': 'application/json',
+            'User-Agent': 'BUITY-API/1.0',
+        },
+        method='GET',
+    )
+
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            status_code = resp.status
+            corpo = resp.read().decode('utf-8', 'replace')
+            dados = json.loads(corpo) if corpo else {}
+            return dados, status_code
+    except urllib.error.HTTPError as erro_http:
+        corpo = erro_http.read().decode('utf-8', 'replace')
+        try:
+            dados = json.loads(corpo) if corpo else {'erro': str(erro_http)}
+        except json.JSONDecodeError:
+            dados = {'erro': corpo or str(erro_http)}
+        return dados, erro_http.code
+    except (TimeoutError, urllib.error.URLError) as erro_rede:
+        motivo = getattr(erro_rede, 'reason', erro_rede)
+        if isinstance(erro_rede, TimeoutError) or isinstance(motivo, TimeoutError):
+            return {'erro': 'Tempo limite excedido ao consultar o serviço processual.'}, 504
+        return {'erro': f'Serviço processual indisponível: {motivo}'}, 502
+
+
 @app.get('/health')
 def health():
     return resposta({'status': 'ok'})
@@ -272,6 +325,8 @@ def inicio():
                 'cnpj_query': '/cnpj?cnpj=07575096000165',
                 'cnpj_path': '/cnpj/07575096000165',
                 'razao_social': '/razao-social?nome=Jave+Construtora',
+                'processos_query': '/processos?cpfOuCnpj=07575096000165',
+                'processos_path': '/processos/07575096000165',
             },
         }
     )
@@ -309,6 +364,53 @@ def rota_razao():
         return resposta(dados)
     except Exception as erro:
         app.logger.exception('Erro na busca por razão social')
+        return resposta({'erro': str(erro)}, 500)
+
+
+def formatar_cnj(digitos_20: str) -> str:
+    return (
+        f'{digitos_20[:7]}-{digitos_20[7:9]}.{digitos_20[9:13]}.'
+        f'{digitos_20[13]}.{digitos_20[14:16]}.{digitos_20[16:20]}'
+    )
+
+
+@app.get('/processos')
+@app.get('/processos/<path:doc_param>')
+@require_bearer_and_rate_limit
+def rota_processos(doc_param: str | None = None):
+    bruto = (
+        doc_param
+        or request.args.get('cpfOuCnpj')
+        or request.args.get('numero')
+        or request.args.get('processo')
+        or request.args.get('documento')
+        or request.args.get('cpf')
+        or request.args.get('cnpj')
+    )
+    digitos = somente_numeros(bruto)
+    if len(digitos) not in (11, 14, 20):
+        return resposta(
+            {
+                'erro': (
+                    'Informe um CPF (11 dígitos), CNPJ (14 dígitos) ou '
+                    'número de processo CNJ (20 dígitos).'
+                )
+            },
+            400,
+        )
+
+    parametro_upstream = formatar_cnj(digitos) if len(digitos) == 20 else digitos
+
+    try:
+        extras = {
+            k: v
+            for k, v in request.args.items()
+            if k not in ('numero', 'processo')
+        }
+        dados, status_code = consultar_processos_upstream(parametro_upstream, extras)
+        return resposta(dados, status_code)
+    except Exception as erro:
+        app.logger.exception('Erro na consulta processual')
         return resposta({'erro': str(erro)}, 500)
 
 

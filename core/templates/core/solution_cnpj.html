@@ -1,0 +1,216 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Consulta Cadastral de CNPJ Online & API — Soluções BUITY{% endblock %}
+
+{% block content %}
+<section class="hero showcase-hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container">
+        <div class="showcase-hero-inner" data-reveal>
+            <span class="eyebrow-pill">
+                <span class="pulse-dot"></span>
+                Soluções BUITY · Base Empresarial
+            </span>
+            <h1>Consultar CNPJ em Tempo Real</h1>
+            <p class="hero-subtitle">
+                Verifique situação cadastral, razão social, atividades econômicas (CNAEs), capital social e quadro societário.
+                Contatos diretos e documentos pessoais dos sócios são parcialmente ocultados na prévia pública.
+            </p>
+
+            <form method="get" action="{% url 'core:solution_cnpj' %}" class="lookup-search-bar">
+                <input
+                    type="text"
+                    name="cnpj"
+                    value="{{ query }}"
+                    class="lookup-input"
+                    placeholder="Digite os 14 dígitos do CNPJ (ex: 07.575.096/0001-65)"
+                    required
+                >
+                <button type="submit" class="btn btn-lime btn-lg">Consultar CNPJ</button>
+            </form>
+
+            <div class="lookup-sample-row">
+                <span>Testar agora com 1 clique:</span>
+                <a href="{% url 'core:solution_cnpj' %}?cnpj={{ sample_cnpj }}" class="sample-pill">
+                    {{ sample_cnpj }}
+                </a>
+                <a href="{% url 'core:solution_processos' %}" class="sample-pill sample-pill-outline">
+                    Ir para Consulta Processual →
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="shape-divider shape-dark-to-light" aria-hidden="true">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+        <path class="shape-layer-accent" d="M0,42 C320,108 620,-8 980,58 C1180,94 1330,68 1440,30 L1440,110 L0,110 Z"></path>
+        <path class="shape-layer-main" d="M0,58 C340,116 660,8 1020,70 C1210,102 1350,82 1440,48 L1440,110 L0,110 Z"></path>
+    </svg>
+</div>
+
+<section class="section-light">
+    <div class="container">
+        {% if error %}
+            <div class="alert-box" style="margin-bottom: 2rem;">
+                <strong>Atenção:</strong> {{ error }}
+            </div>
+        {% endif %}
+
+        {% if result %}
+            <div class="censored-banner" data-reveal>
+                <span class="censored-badge">PRIVACIDADE ATIVA · DADOS SENSÍVEIS CENSURADOS</span>
+                <span>E-mail corporativo, finais de telefone, número predial e documentos de sócios foram parcialmente mascarados.</span>
+            </div>
+
+            <div class="lookup-result-card" data-reveal>
+                <div class="lookup-result-head">
+                    <div>
+                        <span class="card-index-light">CNPJ {{ result.cnpj_formatado }} · {{ result.matriz_filial }}</span>
+                        <h2>{{ result.razao_social }}</h2>
+                        <p class="project-meta">Fantasia: {{ result.nome_fantasia }} · Abertura: {{ result.data_inicio }} · {{ result.municipio_uf }}</p>
+                    </div>
+                    <span class="pill pill-lime">Situação: {{ result.situacao }}</span>
+                </div>
+
+                <div class="lookup-meta-grid">
+                    <div class="lookup-meta-box">
+                        <span>Natureza Jurídica & Porte</span>
+                        <strong>{{ result.natureza_juridica }}</strong>
+                        <small>Porte: {{ result.porte }} · Capital: {{ result.capital_social }}</small>
+                    </div>
+                    <div class="lookup-meta-box">
+                        <span>Localização (Parcialmente Ocultada)</span>
+                        <strong>{{ result.municipio_uf }}</strong>
+                        <small>{{ result.endereco_censurado }}</small>
+                    </div>
+                    <div class="lookup-meta-box">
+                        <span>Contatos (Censurados)</span>
+                        <strong>{{ result.email_censurado }}</strong>
+                        <small>Tel: {{ result.telefones_censurados|join:" · " }}</small>
+                    </div>
+                </div>
+
+                {% if result.cnaes %}
+                    <div style="margin-top: 1.75rem;">
+                        <h3 class="sub-heading">Atividades Econômicas (CNAEs)</h3>
+                        <ul class="stack-list">
+                            {% for c in result.cnaes %}
+                                <li class="stack-item">
+                                    <div>
+                                        <strong>{{ c.codigo }} — {{ c.descricao }}</strong>
+                                    </div>
+                                    {% if c.principal %}
+                                        <span class="pill pill-lime">Principal</span>
+                                    {% else %}
+                                        <span class="pill pill-neutral">Secundário</span>
+                                    {% endif %}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+
+                {% if result.qsa %}
+                    <div style="margin-top: 1.75rem;">
+                        <h3 class="sub-heading">Quadro Societário — QSA (Dados Pessoais Censurados)</h3>
+                        <ul class="stack-list">
+                            {% for s in result.qsa %}
+                                <li class="stack-item">
+                                    <div>
+                                        <strong>{{ s.nome_socio }}</strong>
+                                        <span>{{ s.qualificacao }} · Entrada: {{ s.entrada }} · Faixa: {{ s.faixa_etaria }}</span>
+                                    </div>
+                                    <code class="stack-meta">{{ s.documento }}</code>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+            </div>
+        {% else %}
+            <div class="lookup-placeholder-card" data-reveal>
+                <h3>Pronto para consultar</h3>
+                <p>
+                    Informe os 14 números do CNPJ acima ou clique em
+                    <a href="{% url 'core:solution_cnpj' %}?cnpj={{ sample_cnpj }}" class="text-link">{{ sample_cnpj }}</a>
+                    para testar imediatamente nossa consulta cadastral ao vivo.
+                </p>
+            </div>
+        {% endif %}
+
+        <!-- Documentação Oficial da API de CNPJ -->
+        <div class="api-docs-section" data-reveal>
+            <div class="section-header" style="margin-bottom: 1.75rem;">
+                <span class="section-kicker-light">Documentação da API BUITY</span>
+                <h2>Integre a Consulta de CNPJ e Razão Social</h2>
+                <p>
+                    Automatize o preenchimento cadastral do seu ERP, e-commerce ou fintech com respostas rápidas em JSON
+                    contendo dados completos da empresa, telefones, CNAEs e QSA.
+                </p>
+            </div>
+
+            <div class="grid-2">
+                <div class="panel-box">
+                    <div class="panel-box-head">
+                        <h2>Endpoints Disponíveis</h2>
+                        <span class="pill pill-lime">GET · JSON</span>
+                    </div>
+                    <ul class="stack-list">
+                        <li class="stack-item">
+                            <div><strong>Consulta por CNPJ</strong><span>Query ou Path</span></div>
+                            <code>/cnpj/07575096000165</code>
+                        </li>
+                        <li class="stack-item">
+                            <div><strong>Busca por Razão Social</strong><span>Índice textual rápido</span></div>
+                            <code>/razao-social?nome=Construtora</code>
+                        </li>
+                        <li class="stack-item">
+                            <div><strong>Header de Autenticação</strong><span>Chave pública de demonstração</span></div>
+                            <code>Authorization: Bearer buitytoken</code>
+                        </li>
+                        <li class="stack-item">
+                            <div><strong>Limite da Chave Pública</strong><span>Janela móvel</span></div>
+                            <code>10 requisições / 60s</code>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="panel-box">
+                    <div class="panel-box-head">
+                        <h2>Exemplo de Requisição (cURL & Python)</h2>
+                    </div>
+                    <pre class="api-pre"><code># cURL
+curl -X GET "https://api.buityoficial.com/cnpj/07575096000165" \
+  -H "Authorization: Bearer buitytoken"
+
+# Python (requests)
+import requests
+
+res = requests.get(
+    "https://api.buityoficial.com/cnpj/07575096000165",
+    headers={"Authorization": "Bearer buitytoken"},
+)
+print(res.json()["data"]["razao_social"])</code></pre>
+                </div>
+            </div>
+
+            <div class="unlimited-cta-box" data-reveal>
+                <div>
+                    <span class="section-kicker-dark">Acesso Ilimitado & Dados Completos</span>
+                    <h3>Precisa consultar CNPJs em lote ou sem limite de requisições por minuto?</h3>
+                    <p>
+                        Entre na sua conta BUITY para abrir o chat em tempo real com um consultor e ativar seu token
+                        dedicado sem limite de taxa.
+                    </p>
+                </div>
+                <div>
+                    <a href="{% url 'core:contact_unlimited' %}?plano=cnpj" class="btn btn-lime btn-lg">
+                        Usar sem limites · Falar com atendente
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

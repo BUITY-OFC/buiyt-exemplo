@@ -1,0 +1,164 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Projetos & Demonstrações ao Vivo — BUITY{% endblock %}
+
+{% block content %}
+<section class="hero showcase-hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container">
+        <div class="showcase-hero-inner" data-reveal>
+            <span class="eyebrow-pill">
+                <span class="pulse-dot"></span>
+                Laboratório Interativo BUITY
+            </span>
+            <h1>Teste nossos projetos funcionando ao vivo, sem sair do nosso site</h1>
+            <p class="hero-subtitle">
+                Clique em qualquer projeto abaixo para abrir o subsite demonstrativo completo aqui mesmo na BUITY.
+                Monte pedidos em uma pizzaria, agende uma consulta médica ou rastreie cargas em tempo real — exatamente
+                como o cliente final da sua empresa vai experimentar.
+            </p>
+
+            <div class="showcase-filters" role="tablist" aria-label="Filtrar projetos por segmento">
+                <button type="button" class="filter-chip is-active" data-filter="all">Todos os Projetos</button>
+                <button type="button" class="filter-chip" data-filter="delivery">Gastronomia & Delivery</button>
+                <button type="button" class="filter-chip" data-filter="saude">Saúde & Agendamento</button>
+                <button type="button" class="filter-chip" data-filter="sistemas">Sistemas & Logística</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="shape-divider shape-dark-to-light" aria-hidden="true">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+        <path class="shape-layer-accent" d="M0,42 C320,108 620,-8 980,58 C1180,94 1330,68 1440,30 L1440,110 L0,110 Z"></path>
+        <path class="shape-layer-main" d="M0,58 C340,116 660,8 1020,70 C1210,102 1350,82 1440,48 L1440,110 L0,110 Z"></path>
+    </svg>
+</div>
+
+<section class="section-light">
+    <div class="container">
+        <div class="showcase-grid">
+            {% for p in projects %}
+                <article
+                    class="showcase-card"
+                    data-category="{{ p.category_key }}"
+                    data-reveal
+                    style="--project-accent: {{ p.accent }};"
+                >
+                    <a href="{% url 'core:showcase_detail' p.slug %}" class="showcase-preview-window" aria-label="Abrir demonstração {{ p.title }}">
+                        <div class="browser-bar">
+                            <div class="browser-dots">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <span class="browser-url">buityoficial.com/projetos/{{ p.slug }}/</span>
+                        </div>
+
+                        <div class="showcase-preview-canvas preview-{{ p.category_key }}">
+                            {% if p.slug == 'forno-nobre-pizzaria' %}
+                                <div class="mini-ui mini-pizza">
+                                    <span class="mini-tag">ABERTO AGORA · FORNO A LENHA</span>
+                                    <h4>Forno Nobre Pizzaria</h4>
+                                    <p>Escolha sabores, altere tamanhos e finalize na sacola ao vivo.</p>
+                                    <div class="mini-pills">
+                                        <span>Margherita R$ 58</span>
+                                        <span>Trufa & Brie R$ 74</span>
+                                        <span>PIX 5% OFF</span>
+                                    </div>
+                                </div>
+                            {% elif p.slug == 'vitae-clinica' %}
+                                <div class="mini-ui mini-clinic">
+                                    <span class="mini-tag">AGENDA ONLINE 24H</span>
+                                    <h4>Vitae Saúde Integrada</h4>
+                                    <p>Especialidades médicas, horários livres e protocolo instantâneo.</p>
+                                    <div class="mini-pills">
+                                        <span>09:00 Livre</span>
+                                        <span>10:30 Livre</span>
+                                        <span>14:30 Livre</span>
+                                    </div>
+                                </div>
+                            {% else %}
+                                <div class="mini-ui mini-logistics">
+                                    <span class="mini-tag">RASTREAMENTO EM TEMPO REAL</span>
+                                    <h4>Atlas Express B2B</h4>
+                                    <p>Linha do tempo de cargas e simulador automático de frete.</p>
+                                    <div class="mini-pills">
+                                        <span>ATX-9042-SP</span>
+                                        <span>Em rota</span>
+                                        <span>Cotação Expressa</span>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </a>
+
+                    <div class="showcase-card-body">
+                        <div class="showcase-card-meta">
+                            <span class="showcase-cat">{{ p.category }}</span>
+                            <span class="showcase-live-pill">● {{ p.badge }}</span>
+                        </div>
+
+                        <h2>{{ p.title }}</h2>
+                        <p>{{ p.summary }}</p>
+
+                        <ul class="showcase-highlights">
+                            {% for h in p.highlights %}
+                                <li>{{ h }}</li>
+                            {% endfor %}
+                        </ul>
+
+                        <div class="showcase-card-footer">
+                            <span class="showcase-tech">{{ p.tech }}</span>
+                            <a href="{% url 'core:showcase_detail' p.slug %}" class="btn btn-lime">
+                                Abrir subsite interativo →
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<div class="shape-divider shape-light-to-dark" aria-hidden="true">
+    <svg viewBox="0 0 1440 105" preserveAspectRatio="none">
+        <path class="shape-layer-accent" d="M0,64 C360,4 760,108 1160,34 C1290,10 1385,22 1440,38 L1440,105 L0,105 Z"></path>
+        <path class="shape-layer-main" d="M0,78 C370,22 770,118 1170,50 C1300,28 1390,38 1440,54 L1440,105 L0,105 Z"></path>
+    </svg>
+</div>
+
+<section class="section-dark">
+    <div class="container">
+        <div class="cta-row" data-reveal>
+            <div class="cta-copy">
+                <span class="section-kicker-dark">Seu Projeto Sob Medida</span>
+                <h2>Quer um sistema ou site com esse nível de acabamento para a sua empresa?</h2>
+                <p>
+                    Cada projeto na BUITY é desenhado com identidade própria, painel administrativo dedicado e foco
+                    total na conversão do seu cliente.
+                </p>
+            </div>
+            <div class="hero-actions">
+                <a href="{% url 'core:auth' %}?modo=cadastro" class="btn btn-lime btn-lg">Solicitar meu projeto</a>
+                <a href="{% url 'core:home' %}" class="btn btn-outline-dark btn-lg">Voltar ao início</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+(function () {
+    const chips = document.querySelectorAll('.filter-chip');
+    const cards = document.querySelectorAll('.showcase-card');
+    chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+            const filter = chip.getAttribute('data-filter');
+            chips.forEach(function (c) { c.classList.toggle('is-active', c === chip); });
+            cards.forEach(function (card) {
+                const match = filter === 'all' || card.getAttribute('data-category') === filter;
+                card.style.display = match ? '' : 'none';
+            });
+        });
+    });
+})();
+</script>
+{% endblock %}

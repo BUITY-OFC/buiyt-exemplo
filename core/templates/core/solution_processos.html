@@ -1,0 +1,206 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Consulta Processual pelo Número CNJ — Soluções BUITY{% endblock %}
+
+{% block content %}
+<section class="hero showcase-hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container">
+        <div class="showcase-hero-inner" data-reveal>
+            <span class="eyebrow-pill">
+                <span class="pulse-dot"></span>
+                Soluções BUITY · Consulta Processual
+            </span>
+            <h1>Consultar Processo Judicial pelo Número CNJ</h1>
+            <p class="hero-subtitle">
+                Pesquise gratuitamente qualquer processo público informando a numeração única de 20 dígitos do CNJ.
+                Na demonstração pública, nomes completos e documentos pessoais são parcialmente ocultados em respeito à LGPD.
+            </p>
+
+            <form method="get" action="{% url 'core:solution_processos' %}" class="lookup-search-bar">
+                <input
+                    type="text"
+                    name="numero"
+                    value="{{ query }}"
+                    class="lookup-input"
+                    placeholder="Digite o número do processo (ex: 0003503-18.2026.8.05.0191)"
+                    required
+                >
+                <button type="submit" class="btn btn-lime btn-lg">Consultar Processo</button>
+            </form>
+
+            <div class="lookup-sample-row">
+                <span>Testar agora com 1 clique:</span>
+                <a href="{% url 'core:solution_processos' %}?numero={{ sample_number }}" class="sample-pill">
+                    {{ sample_number }}
+                </a>
+                <a href="{% url 'core:solution_cnpj' %}" class="sample-pill sample-pill-outline">
+                    Ir para Consulta de CNPJ →
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="shape-divider shape-dark-to-light" aria-hidden="true">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+        <path class="shape-layer-accent" d="M0,42 C320,108 620,-8 980,58 C1180,94 1330,68 1440,30 L1440,110 L0,110 Z"></path>
+        <path class="shape-layer-main" d="M0,58 C340,116 660,8 1020,70 C1210,102 1350,82 1440,48 L1440,110 L0,110 Z"></path>
+    </svg>
+</div>
+
+<section class="section-light">
+    <div class="container">
+        {% if error %}
+            <div class="alert-box" style="margin-bottom: 2rem;">
+                <strong>Atenção:</strong> {{ error }}
+            </div>
+        {% endif %}
+
+        {% if result %}
+            <div class="censored-banner" data-reveal>
+                <span class="censored-badge">LGPD · DADOS SENSÍVEIS CENSURADOS</span>
+                <span>Documentos (CPF/CNPJ), registros e sobrenomes das partes foram parcialmente mascarados nesta visualização pública.</span>
+            </div>
+
+            <div class="lookup-result-card" data-reveal>
+                <div class="lookup-result-head">
+                    <div>
+                        <span class="card-index-light">{{ result.tribunal }} · {{ result.estado }}</span>
+                        <h2>Processo nº {{ result.numero_processo }}</h2>
+                        <p class="project-meta">{{ result.orgao_julgador }} · Grau: {{ result.grau }} · Distribuição: {{ result.distribuicao }}</p>
+                    </div>
+                    <span class="pill pill-lime">{{ result.status }}</span>
+                </div>
+
+                <div class="lookup-meta-grid">
+                    <div class="lookup-meta-box">
+                        <span>Assunto Principal</span>
+                        <strong>{{ result.assunto }}</strong>
+                        {% if result.outros_assuntos %}<small>{{ result.outros_assuntos }}</small>{% endif %}
+                    </div>
+                    <div class="lookup-meta-box">
+                        <span>Polo Ativo (Censurado)</span>
+                        <strong>{{ result.parte_ativa }}</strong>
+                        <small>Identificação protegida na prévia pública</small>
+                    </div>
+                    <div class="lookup-meta-box">
+                        <span>Polo Passivo (Censurado)</span>
+                        <strong>{{ result.parte_passiva }}</strong>
+                        <small>Documentos vinculados: {% if result.documentos_vinculados %}{{ result.documentos_vinculados|join:", " }}{% else %}***{% endif %}</small>
+                    </div>
+                </div>
+
+                {% if result.advogados %}
+                    <div style="margin-top: 1.5rem;">
+                        <h3 class="sub-heading">Representantes / Advogados (Parcialmente Ocultados)</h3>
+                        <div class="values-tags" style="margin-top: 0.5rem;">
+                            {% for adv in result.advogados %}
+                                <span class="pill pill-neutral">{{ adv.nome }} · {{ adv.oab }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+
+                <div style="margin-top: 1.75rem;">
+                    <h3 class="sub-heading">Últimas Movimentações Públicas ({{ result.total_movimentacoes }} registradas)</h3>
+                    <ul class="stack-list">
+                        {% for mov in result.movimentacoes %}
+                            <li class="stack-item">
+                                <div><strong>{{ mov.descricao }}</strong></div>
+                                <code class="stack-meta">{{ mov.data }}</code>
+                            </li>
+                        {% empty %}
+                            <li class="stack-item"><span>Sem movimentações públicas detalhadas.</span></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        {% else %}
+            <div class="lookup-placeholder-card" data-reveal>
+                <h3>Pronto para consultar</h3>
+                <p>
+                    Informe um número CNJ acima ou clique em
+                    <a href="{% url 'core:solution_processos' %}?numero={{ sample_number }}" class="text-link">{{ sample_number }}</a>
+                    para visualizar imediatamente um exemplo real com proteção de dados sensíveis.
+                </p>
+            </div>
+        {% endif %}
+
+        <!-- Documentação Oficial da API Processual -->
+        <div class="api-docs-section" data-reveal>
+            <div class="section-header" style="margin-bottom: 1.75rem;">
+                <span class="section-kicker-light">Documentação da API BUITY</span>
+                <h2>Integre a Consulta Processual no seu sistema</h2>
+                <p>
+                    Consuma nosso endpoint REST padronizado enviando o número CNJ (20 dígitos) ou documento via parâmetro
+                    <code>cpfOuCnpj</code> ou rota direta, autenticado com token Bearer.
+                </p>
+            </div>
+
+            <div class="grid-2">
+                <div class="panel-box">
+                    <div class="panel-box-head">
+                        <h2>Endpoint & Parâmetros</h2>
+                        <span class="pill pill-lime">GET · JSON</span>
+                    </div>
+                    <ul class="stack-list">
+                        <li class="stack-item">
+                            <div><strong>URL Base</strong><span>Produção HTTPS</span></div>
+                            <code>https://api.buityoficial.com</code>
+                        </li>
+                        <li class="stack-item">
+                            <div><strong>Rota de Consulta</strong><span>Aceita Processo CNJ, CPF ou CNPJ</span></div>
+                            <code>/processos?cpfOuCnpj=...</code>
+                        </li>
+                        <li class="stack-item">
+                            <div><strong>Header Obrigatório</strong><span>Autenticação pública de teste</span></div>
+                            <code>Authorization: Bearer buitytoken</code>
+                        </li>
+                        <li class="stack-item">
+                            <div><strong>Limite da Chave Pública</strong><span>Proteção por IP</span></div>
+                            <code>10 requisições / 60s</code>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="panel-box">
+                    <div class="panel-box-head">
+                        <h2>Exemplo de Requisição (cURL & Python)</h2>
+                    </div>
+                    <pre class="api-pre"><code># cURL
+curl -X GET "https://api.buityoficial.com/processos?cpfOuCnpj=0003503-18.2026.8.05.0191" \
+  -H "Authorization: Bearer buitytoken"
+
+# Python (requests)
+import requests
+
+res = requests.get(
+    "https://api.buityoficial.com/processos",
+    params={"cpfOuCnpj": "0003503-18.2026.8.05.0191"},
+    headers={"Authorization": "Bearer buitytoken"},
+)
+print(res.json())</code></pre>
+                </div>
+            </div>
+
+            <!-- Bloco de contratação sem limites exigindo login -->
+            <div class="unlimited-cta-box" data-reveal>
+                <div>
+                    <span class="section-kicker-dark">Plano Corporativo Sem Limites</span>
+                    <h3>Precisa consultar sem limite de requisições por minuto e receber o JSON completo?</h3>
+                    <p>
+                        Faça login na sua conta BUITY e converse em tempo real pelo chat com nosso atendente para liberar
+                        credencial dedicada de alta volumetria, SLA prioritário e retorno integral para a sua operação.
+                    </p>
+                </div>
+                <div>
+                    <a href="{% url 'core:contact_unlimited' %}?plano=processos" class="btn btn-lime btn-lg">
+                        Usar sem limites · Falar com atendente
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

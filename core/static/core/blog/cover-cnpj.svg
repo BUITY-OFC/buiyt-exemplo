@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Consulta Cadastral CNPJ BUITY">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080b0e"/>
+      <stop offset="60%" stop-color="#13221c"/>
+      <stop offset="100%" stop-color="#0b1511"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg2)"/>
+  <circle cx="140" cy="360" r="170" fill="#b9e600" opacity="0.09"/>
+  <rect x="70" y="75" width="660" height="300" rx="18" fill="#101715" stroke="#30453a" stroke-width="2"/>
+  <text x="105" y="135" fill="#b9e600" font-family="monospace" font-size="14" font-weight="bold">RECEITA &amp; DADOS EMPRESARIAIS · API</text>
+  <text x="105" y="185" fill="#ffffff" font-family="sans-serif" font-size="32" font-weight="bold">CNPJ · QSA · CNAEs em Tempo Real</text>
+  <rect x="105" y="220" width="185" height="95" rx="12" fill="#18241e" stroke="#354b40"/>
+  <text x="125" y="255" fill="#b9e600" font-family="sans-serif" font-size="20" font-weight="bold">ATIVA</text>
+  <text x="125" y="282" fill="#a6b4ad" font-family="sans-serif" font-size="13">Situação Cadastral</text>
+  <rect x="310" y="220" width="185" height="95" rx="12" fill="#18241e" stroke="#354b40"/>
+  <text x="330" y="255" fill="#ffffff" font-family="sans-serif" font-size="20" font-weight="bold">+CNAEs</text>
+  <text x="330" y="282" fill="#a6b4ad" font-family="sans-serif" font-size="13">Principal &amp; Secundários</text>
+  <rect x="515" y="220" width="180" height="95" rx="12" fill="#b9e600"/>
+  <text x="535" y="255" fill="#060709" font-family="sans-serif" font-size="20" font-weight="bold">&lt; 120ms</text>
+  <text x="535" y="282" fill="#18241e" font-family="sans-serif" font-size="13" font-weight="bold">Resposta REST</text>
+</svg>

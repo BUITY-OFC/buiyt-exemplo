@@ -5,27 +5,29 @@
 {% block content %}
 <section class="auth-section">
     <div class="container">
-        <div class="auth-split">
+        <div class="auth-split" data-reveal>
             <aside class="auth-aside">
                 <div>
-                    <span class="eyebrow">Área do cliente</span>
-                    <h1>Acesso único para clientes e novos cadastros</h1>
+                    <span class="eyebrow-pill">
+                        <span class="pulse-dot"></span>
+                        Portal do Cliente BUITY
+                    </span>
+                    <h1>Seu ambiente dedicado para acompanhar entregas e soluções</h1>
                     <p>
-                        Gerencie demandas de desenvolvimento de sistemas, plataformas digitais e
-                        marketing em um só ambiente.
+                        Centralize projetos de software, automações, campanhas de marketing digital,
+                        faturas e consumo de APIs em um painel exclusivo para clientes.
                     </p>
                     <ul class="auth-aside-list">
-                        <li>Desenvolvimento de sistemas e softwares sob demanda</li>
-                        <li>Acompanhamento transparente de entregas e políticas</li>
+                        <li> Progresso em tempo real de sprints e entregáveis homologados</li>
+                        <li> Abertura rápida de novas solicitações e orçamentos</li>
+                        <li> Credenciais e exemplos prontos para API CNPJ e Processual</li>
+                        <li> Histórico transparente de contratos, PIX/boletos e suporte técnico</li>
                     </ul>
                 </div>
 
-                <div class="session-strip">
-                    <span class="session-strip-left">
-                        <span class="status-dot"></span>
-                        <span>Sessão: <code>{{ session_id_short }}</code></span>
-                    </span>
-                    <span>BUITY</span>
+                <div class="auth-trust-card">
+                    <strong>Ambiente Protegido BUITY</strong>
+                    <span>Dados tratados com confidencialidade e aderência integral à nossa Política de Privacidade.</span>
                 </div>
             </aside>
 
@@ -58,15 +60,16 @@
                 <div id="panel-login" class="auth-panel {% if active_tab == 'login' %}is-active{% endif %}">
                     <div class="auth-panel-header">
                         <h2>Entrar na sua conta</h2>
-                        <p>Informe seu e-mail e senha cadastrados na BUITY.</p>
+                        <p>Informe seu e-mail e senha para acessar o Portal do Cliente BUITY.</p>
                     </div>
 
                     <form method="post" action="{% url 'core:auth' %}">
                         {% csrf_token %}
                         <input type="hidden" name="action" value="login">
+                        <input type="hidden" name="next" value="{{ next_url }}">
 
                         <div class="form-group">
-                            <label for="login_email">E-mail</label>
+                            <label for="login_email">E-mail corporativo ou pessoal</label>
                             <input
                                 id="login_email"
                                 name="email"
@@ -94,24 +97,25 @@
                         <div class="form-row">
                             <label class="checkbox-label">
                                 <input type="checkbox" name="remember">
-                                <span>Manter conectado</span>
+                                <span>Manter conectado neste dispositivo</span>
                             </label>
-                            <a href="#" class="text-link" onclick="return false;">Esqueci minha senha</a>
+                            <a href="{% url 'core:home' %}#politicas" class="text-link">Políticas de acesso</a>
                         </div>
 
-                        <button type="submit" class="btn btn-lime btn-lg btn-full">Entrar</button>
+                        <button type="submit" class="btn btn-lime btn-lg btn-full">Acessar Meu Painel</button>
                     </form>
                 </div>
 
                 <div id="panel-cadastro" class="auth-panel {% if active_tab == 'cadastro' %}is-active{% endif %}">
                     <div class="auth-panel-header">
                         <h2>Criar conta na BUITY</h2>
-                        <p>Preencha seus dados para iniciar seu cadastro.</p>
+                        <p>Cadastre-se para abrir demandas, acompanhar projetos e utilizar nossas soluções.</p>
                     </div>
 
                     <form method="post" action="{% url 'core:auth' %}">
                         {% csrf_token %}
                         <input type="hidden" name="action" value="cadastro">
+                        <input type="hidden" name="next" value="{{ next_url }}">
 
                         <div class="form-group">
                             <label for="reg_name">Nome completo</label>
@@ -158,7 +162,7 @@
                                 name="password"
                                 type="password"
                                 class="form-control"
-                                placeholder="Crie uma senha"
+                                placeholder="Crie uma senha segura"
                                 autocomplete="new-password"
                                 required
                             >
@@ -188,13 +192,21 @@
                             </label>
                         </div>
 
-                        <button type="submit" class="btn btn-lime btn-lg btn-full">Criar conta</button>
+                        <button type="submit" class="btn btn-lime btn-lg btn-full">Criar minha conta</button>
                     </form>
                 </div>
             </div>
         </div>
     </div>
 </section>
+
+<!-- Divisor esculpido: Auth Claro (#f5f8f5) -> Footer Escuro (#060709) -->
+<div class="shape-divider shape-light-to-footer" aria-hidden="true">
+    <svg viewBox="0 0 1440 85" preserveAspectRatio="none">
+        <path class="shape-layer-accent" d="M0,45 C420,95 920,-10 1440,52 L1440,85 L0,85 Z"></path>
+        <path class="shape-layer-main" d="M0,60 C440,104 940,6 1440,64 L1440,85 L0,85 Z"></path>
+    </svg>
+</div>
 
 <script>
 (function () {

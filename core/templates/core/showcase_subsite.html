@@ -1,0 +1,676 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ project.title }} — Demonstração Interativa BUITY</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'core/eagle-buity-symbol-2026.svg' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'core/styles.css' %}">
+</head>
+<body class="subsite-wrapper-body">
+    <!-- Barra superior fixa da BUITY (mantém o visitante dentro do ecossistema BUITY) -->
+    <header class="buity-preview-bar">
+        <div class="buity-preview-left">
+            <a href="{% url 'core:home' %}" class="brand">
+                <img src="{% static 'core/eagle-buity-symbol-2026.svg' %}" alt="Águia BUITY" class="brand-logo">
+                <span>BUITY</span>
+            </a>
+            <span class="preview-divider"></span>
+            <span class="preview-project-label">
+                <span class="pulse-dot"></span>
+                Subsite ao Vivo: <strong>{{ project.title }}</strong>
+            </span>
+        </div>
+
+        <div class="buity-preview-center" role="group" aria-label="Alternar visualização">
+            <button type="button" class="viewport-btn is-active" data-vp="desktop">Desktop</button>
+            <button type="button" class="viewport-btn" data-vp="mobile">Mobile</button>
+        </div>
+
+        <div class="buity-preview-right">
+            {% for other in other_projects %}
+                <a href="{% url 'core:showcase_detail' other.slug %}" class="preview-switch-link">
+                    {{ other.category }}
+                </a>
+            {% endfor %}
+            <a href="{% url 'core:showcase_list' %}" class="btn btn-outline-dark btn-sm">← Todos os Projetos</a>
+            <a href="{% url 'core:auth' %}?modo=cadastro" class="btn btn-lime btn-sm">Quero um igual</a>
+        </div>
+    </header>
+
+    <div class="subsite-viewport-frame" id="subsiteFrame">
+        {% if project.slug == 'forno-nobre-pizzaria' %}
+            <!-- =================================================================
+                 SUBSITE 01: FORNO NOBRE PIZZARIA ARTESANAL & DELIVERY
+                 ================================================================= -->
+            <div class="pizza-site">
+                <nav class="pizza-nav">
+                    <div class="pizza-container pizza-nav-inner">
+                        <div class="pizza-brand">
+                            <span class="pizza-flame">🔥</span>
+                            <div>
+                                <strong>FORNO NOBRE</strong>
+                                <small>Pizzaria Napoletana · Forno a Lenha</small>
+                            </div>
+                        </div>
+                        <div class="pizza-nav-links">
+                            <a href="#cardapio-pizza">Cardápio</a>
+                            <a href="#como-fazemos">Fermentação 48h</a>
+                        </div>
+                        <a href="#sacola-pizza" class="pizza-cart-pill">
+                            <span>Sacola</span>
+                            <strong id="pizzaNavCount">0 itens · R$ 0,00</strong>
+                        </a>
+                    </div>
+                </nav>
+
+                <section class="pizza-hero">
+                    <div class="pizza-container pizza-hero-grid">
+                        <div>
+                            <span class="pizza-open-badge">● Aberto agora · Tempo médio: 32 min</span>
+                            <h1>Massa artesanal de longa fermentação, assada a 420°C</h1>
+                            <p>
+                                Ingredientes italianos selecionados, borda aerada levemente tostada e pedido direto pelo
+                                site oficial — sem taxas abusivas e com <strong>5% de desconto imediato no PIX</strong>.
+                            </p>
+                            <div class="pizza-hero-actions">
+                                <a href="#cardapio-pizza" class="pizza-btn-primary">Montar meu pedido agora</a>
+                                <span class="pizza-promo-note">Frete fixo R$ 7,00 ou Retirada Grátis</span>
+                            </div>
+                        </div>
+                        <div class="pizza-hero-card">
+                            <span class="pizza-chef-tag">SUGESTÃO DO CHEF HOJE</span>
+                            <h3>Quatro Queijos Trufado & Mel</h3>
+                            <p>Mozzarella fior di latte, gorgonzola dolce, parmesão maturado 12 meses, catupiry original e fio de azeite trufado.</p>
+                            <div class="pizza-hero-price-row">
+                                <strong>R$ 74,00 <span>(Grande · 8 fatias)</span></strong>
+                                <button type="button" class="pizza-add-quick" onclick="window.pizzaAddItem('trufada', 'Quatro Queijos Trufado', 'Grande (8 fatias)', 74)">
+                                    + Adicionar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="cardapio-pizza" class="pizza-main">
+                    <div class="pizza-container pizza-shop-layout">
+                        <div>
+                            <div class="pizza-section-head">
+                                <h2>Cardápio Artesanal</h2>
+                                <div class="pizza-cat-tabs">
+                                    <button type="button" class="pizza-cat-btn is-active" data-pcat="all">Todas</button>
+                                    <button type="button" class="pizza-cat-btn" data-pcat="artesanais">Clássicas</button>
+                                    <button type="button" class="pizza-cat-btn" data-pcat="especiais">Especiais</button>
+                                    <button type="button" class="pizza-cat-btn" data-pcat="doces">Doces</button>
+                                    <button type="button" class="pizza-cat-btn" data-pcat="bebidas">Bebidas</button>
+                                </div>
+                            </div>
+
+                            <div class="pizza-menu-grid" id="pizzaMenuGrid">
+                                <article class="pizza-item-card" data-pcat="artesanais" data-id="margherita" data-name="Margherita di Napoli" data-med="52" data-grd="64">
+                                    <div class="pizza-item-top">
+                                        <span class="pizza-item-tag">Mais Pedida</span>
+                                        <strong class="pizza-item-price">R$ 64,00</strong>
+                                    </div>
+                                    <h3>Margherita di Napoli</h3>
+                                    <p>Molho de tomates San Marzano pelados, fior di latte fresca, manjericão orgânico e parmesão.</p>
+                                    <div class="pizza-size-row">
+                                        <button type="button" class="size-btn" data-size="Média (6 fatias)">Média · R$ 52</button>
+                                        <button type="button" class="size-btn is-selected" data-size="Grande (8 fatias)">Grande · R$ 64</button>
+                                    </div>
+                                    <button type="button" class="pizza-add-btn">+ Adicionar à sacola</button>
+                                </article>
+
+                                <article class="pizza-item-card" data-pcat="artesanais" data-id="calabresa" data-name="Calabresa Artesanal Curada" data-med="54" data-grd="66">
+                                    <div class="pizza-item-top">
+                                        <span class="pizza-item-tag">Forno a Lenha</span>
+                                        <strong class="pizza-item-price">R$ 66,00</strong>
+                                    </div>
+                                    <h3>Calabresa Artesanal Curada</h3>
+                                    <p>Calabresa defumada fatiada fina, cebola roxa caramelizada no balsâmico, mozzarella e orégano fresco.</p>
+                                    <div class="pizza-size-row">
+                                        <button type="button" class="size-btn" data-size="Média (6 fatias)">Média · R$ 54</button>
+                                        <button type="button" class="size-btn is-selected" data-size="Grande (8 fatias)">Grande · R$ 66</button>
+                                    </div>
+                                    <button type="button" class="pizza-add-btn">+ Adicionar à sacola</button>
+                                </article>
+
+                                <article class="pizza-item-card" data-pcat="especiais" data-id="pepperoni" data-name="Pepperoni Crispy & Hot Honey" data-med="62" data-grd="76">
+                                    <div class="pizza-item-top">
+                                        <span class="pizza-item-tag">Especial</span>
+                                        <strong class="pizza-item-price">R$ 76,00</strong>
+                                    </div>
+                                    <h3>Pepperoni Crispy & Hot Honey</h3>
+                                    <p>Dupla camada de pepperoni crocante, mozzarella derretida, raspas de limão siciliano e mel levemente picante.</p>
+                                    <div class="pizza-size-row">
+                                        <button type="button" class="size-btn" data-size="Média (6 fatias)">Média · R$ 62</button>
+                                        <button type="button" class="size-btn is-selected" data-size="Grande (8 fatias)">Grande · R$ 76</button>
+                                    </div>
+                                    <button type="button" class="pizza-add-btn">+ Adicionar à sacola</button>
+                                </article>
+
+                                <article class="pizza-item-card" data-pcat="especiais" data-id="parma" data-name="Parma, Burrata & Pesto" data-med="68" data-grd="82">
+                                    <div class="pizza-item-top">
+                                        <span class="pizza-item-tag">Premium</span>
+                                        <strong class="pizza-item-price">R$ 82,00</strong>
+                                    </div>
+                                    <h3>Parma, Burrata & Pesto</h3>
+                                    <p>Presunto de Parma importado, burrata cremosa central, rúcula selvagem, tomates confit e pesto de manjericão.</p>
+                                    <div class="pizza-size-row">
+                                        <button type="button" class="size-btn" data-size="Média (6 fatias)">Média · R$ 68</button>
+                                        <button type="button" class="size-btn is-selected" data-size="Grande (8 fatias)">Grande · R$ 82</button>
+                                    </div>
+                                    <button type="button" class="pizza-add-btn">+ Adicionar à sacola</button>
+                                </article>
+
+                                <article class="pizza-item-card" data-pcat="doces" data-id="pistache" data-name="Creme de Pistache & Chocolate Branco" data-med="56" data-grd="68">
+                                    <div class="pizza-item-top">
+                                        <span class="pizza-item-tag">Sobremesa</span>
+                                        <strong class="pizza-item-price">R$ 68,00</strong>
+                                    </div>
+                                    <h3>Creme de Pistache & Chocolate Branco</h3>
+                                    <p>Massa leve com ganache belga branca, creme puro de pistache italiano e pistaches tostados triturados.</p>
+                                    <div class="pizza-size-row">
+                                        <button type="button" class="size-btn" data-size="Média (6 fatias)">Média · R$ 56</button>
+                                        <button type="button" class="size-btn is-selected" data-size="Grande (8 fatias)">Grande · R$ 68</button>
+                                    </div>
+                                    <button type="button" class="pizza-add-btn">+ Adicionar à sacola</button>
+                                </article>
+
+                                <article class="pizza-item-card" data-pcat="bebidas" data-id="soda" data-name="Soda Italiana de Frutas Vermelhas" data-med="16" data-grd="22">
+                                    <div class="pizza-item-top">
+                                        <span class="pizza-item-tag">Refrescante</span>
+                                        <strong class="pizza-item-price">R$ 22,00</strong>
+                                    </div>
+                                    <h3>Soda Italiana de Frutas Vermelhas</h3>
+                                    <p>Xarope artesanal da casa com amora, framboesa, água com gás gelada e hortelã fresca.</p>
+                                    <div class="pizza-size-row">
+                                        <button type="button" class="size-btn" data-size="350ml">350ml · R$ 16</button>
+                                        <button type="button" class="size-btn is-selected" data-size="500ml">500ml · R$ 22</button>
+                                    </div>
+                                    <button type="button" class="pizza-add-btn">+ Adicionar à sacola</button>
+                                </article>
+                            </div>
+
+                            <div id="como-fazemos" class="pizza-story-band">
+                                <div>
+                                    <strong>48h de Fermentação Natural</strong>
+                                    <span>Farinha italiana 00 para uma digestão leve e borda crocante.</span>
+                                </div>
+                                <div>
+                                    <strong>Pedido 100% Direto</strong>
+                                    <span>Sem intermediários: seu pedido cai direto na tela do pizzaiolo.</span>
+                                </div>
+                                <div>
+                                    <strong>Embalagem Térmica</strong>
+                                    <span>Lacre de segurança e base perfurada que mantém a crocância.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <aside id="sacola-pizza" class="pizza-cart-box">
+                            <div class="pizza-cart-head">
+                                <h3>Sua Sacola</h3>
+                                <button type="button" class="pizza-clear-btn" id="pizzaClearBtn">Limpar</button>
+                            </div>
+
+                            <div id="pizzaCartItems" class="pizza-cart-items">
+                                <p class="pizza-empty">Clique em "+ Adicionar à sacola" em qualquer pizza ao lado para testar o pedido ao vivo.</p>
+                            </div>
+
+                            <div class="pizza-delivery-options">
+                                <label>
+                                    <input type="radio" name="delivery_mode" value="entrega" checked>
+                                    <span>Entrega Expressa (+R$ 7,00)</span>
+                                </label>
+                                <label>
+                                    <input type="radio" name="delivery_mode" value="retirada">
+                                    <span>Retirada no Balcão (Grátis)</span>
+                                </label>
+                            </div>
+
+                            <div class="pizza-delivery-options">
+                                <label>
+                                    <input type="radio" name="pay_mode" value="pix" checked>
+                                    <span>PIX Instantâneo (5% OFF)</span>
+                                </label>
+                                <label>
+                                    <input type="radio" name="pay_mode" value="cartao">
+                                    <span>Cartão na Entrega</span>
+                                </label>
+                            </div>
+
+                            <div class="pizza-totals">
+                                <div><span>Subtotal</span><strong id="pizzaSubtotal">R$ 0,00</strong></div>
+                                <div><span>Taxa de entrega</span><strong id="pizzaFee">R$ 0,00</strong></div>
+                                <div><span>Desconto PIX</span><strong id="pizzaDiscount">- R$ 0,00</strong></div>
+                                <div class="pizza-total-final"><span>Total</span><strong id="pizzaGrandTotal">R$ 0,00</strong></div>
+                            </div>
+
+                            <button type="button" id="pizzaCheckoutBtn" class="pizza-checkout-btn">
+                                Finalizar Pedido Demonstrativo
+                            </button>
+
+                            <div id="pizzaLiveStatus" class="pizza-live-status" hidden>
+                                <strong>Pedido #FN-409 recebido na cozinha!</strong>
+                                <ul id="pizzaSteps">
+                                    <li class="done">✓ Pagamento e endereço confirmados</li>
+                                    <li class="done">🔥 Pizzaiolo abrindo a massa fresca</li>
+                                    <li>🛵 Entregador aguardando saída do forno (28 min)</li>
+                                </ul>
+                            </div>
+                        </aside>
+                    </div>
+                </section>
+            </div>
+
+        {% elif project.slug == 'vitae-clinica' %}
+            <!-- =================================================================
+                 SUBSITE 02: VITAE SAÚDE — CLÍNICA & AGENDAMENTO INTELIGENTE
+                 ================================================================= -->
+            <div class="clinic-site">
+                <nav class="clinic-nav">
+                    <div class="pizza-container clinic-nav-inner">
+                        <div class="clinic-brand">
+                            <span class="clinic-cross">+</span>
+                            <div>
+                                <strong>VITAE SAÚDE</strong>
+                                <small>Medicina Integrada & Diagnósticos</small>
+                            </div>
+                        </div>
+                        <a href="#agendar-consulta" class="clinic-btn-primary">Agendar Consulta Online</a>
+                    </div>
+                </nav>
+
+                <section class="clinic-hero">
+                    <div class="pizza-container pizza-hero-grid">
+                        <div>
+                            <span class="clinic-badge">Atendimento Particular e Convênios · Confirmação Imediata</span>
+                            <h1>Cuidado médico moderno, humano e sem filas de espera</h1>
+                            <p>
+                                Escolha sua especialidade, veja os horários realmente disponíveis na agenda do médico
+                                e garanta seu protocolo digital em menos de 1 minuto.
+                            </p>
+                        </div>
+                        <div class="clinic-stats-card">
+                            <div><strong>+18</strong><span>Especialidades médicas</span></div>
+                            <div><strong>99,2%</strong><span>Pontualidade nas consultas</span></div>
+                            <div><strong>Digital</strong><span>Receitas e exames no celular</span></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="agendar-consulta" class="clinic-main">
+                    <div class="pizza-container clinic-booking-grid">
+                        <div class="clinic-card">
+                            <h2>Marcar Consulta Demonstrativa</h2>
+                            <p class="clinic-sub">Selecione abaixo para simular o fluxo real do paciente:</p>
+
+                            <div class="form-group" style="margin-top: 1.2rem;">
+                                <label>1. Escolha a Especialidade e Profissional</label>
+                                <select id="clinicSpec" class="form-control">
+                                    <option value="Cardiologia — Dr. Henrique Prado (CRM 84210)">Cardiologia — Dr. Henrique Prado</option>
+                                    <option value="Dermatologia Clínica — Dra. Helena Borges (CRM 91540)">Dermatologia Clínica — Dra. Helena Borges</option>
+                                    <option value="Ortopedia & Esporte — Dr. Lucas Ferraz (CRM 77120)">Ortopedia & Esporte — Dr. Lucas Ferraz</option>
+                                    <option value="Check-up Executivo Completo — Equipe Vitae">Check-up Executivo Completo</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>2. Escolha o Horário Disponível (Amanhã)</label>
+                                <div class="clinic-slots" id="clinicSlots">
+                                    <button type="button" class="slot-btn is-selected" data-slot="09:00">09:00</button>
+                                    <button type="button" class="slot-btn" data-slot="10:30">10:30</button>
+                                    <button type="button" class="slot-btn" data-slot="14:00">14:00</button>
+                                    <button type="button" class="slot-btn" data-slot="15:30">15:30</button>
+                                    <button type="button" class="slot-btn" data-slot="17:00">17:00</button>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="clinicPatient">3. Nome do Paciente</label>
+                                <input id="clinicPatient" type="text" class="form-control" placeholder="Digite seu nome para emitir o protocolo" value="Visitante Demonstrativo">
+                            </div>
+
+                            <button type="button" id="clinicConfirmBtn" class="clinic-btn-primary" style="width: 100%; justify-content: center;">
+                                Confirmar Agendamento Online
+                            </button>
+                        </div>
+
+                        <div class="clinic-card clinic-voucher-box" id="clinicVoucher">
+                            <span class="clinic-badge">COMPROVANTE EM TEMPO REAL</span>
+                            <h3 id="voucherTitle">Pré-visualização da Agenda</h3>
+                            <p id="voucherText">Clique em "Confirmar Agendamento Online" ao lado para gerar o protocolo instantâneo do paciente.</p>
+                            <ul class="clinic-info-list" id="voucherDetails">
+                                <li><strong>Unidade:</strong> Centro Médico Paulista · Sala 804</li>
+                                <li><strong>Preparo:</strong> Chegar com 10 minutos de antecedência</li>
+                                <li><strong>Lembrete:</strong> Confirmação automática via WhatsApp</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+        {% else %}
+            <!-- =================================================================
+                 SUBSITE 03: ATLAS EXPRESS — RASTREIO & SIMULADOR B2B
+                 ================================================================= -->
+            <div class="logistics-site">
+                <nav class="log-nav">
+                    <div class="pizza-container clinic-nav-inner">
+                        <div class="log-brand">
+                            <span class="log-badge-icon">▸</span>
+                            <div>
+                                <strong>ATLAS EXPRESS</strong>
+                                <small>Logística Dedicada & Rastreamento Nacional</small>
+                            </div>
+                        </div>
+                        <span class="log-status-pill">● 48 Centros de Distribuição Ativos</span>
+                    </div>
+                </nav>
+
+                <section class="log-hero">
+                    <div class="pizza-container">
+                        <h1>Rastreie cargas em tempo real e simule fretes instantaneamente</h1>
+                        <p>Clique em um dos códigos de exemplo abaixo ou simule o frete da sua remessa corporativa.</p>
+
+                        <div class="log-sample-codes">
+                            <span>Testar código:</span>
+                            <button type="button" class="code-chip is-active" data-code="ATX-9042-SP">ATX-9042-SP (Em rota)</button>
+                            <button type="button" class="code-chip" data-code="ATX-7718-RJ">ATX-7718-RJ (Entregue)</button>
+                            <button type="button" class="code-chip" data-code="ATX-5520-PR">ATX-5520-PR (Triagem Hub)</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="log-main">
+                    <div class="pizza-container clinic-booking-grid">
+                        <div class="log-card">
+                            <h2 id="logTrackHeading">Rastreio: ATX-9042-SP</h2>
+                            <p id="logTrackMeta" class="clinic-sub">Origem: Barueri/SP → Destino: Vitória/ES · Nota Fiscal #44810</p>
+                            <ul class="log-timeline" id="logTimeline"></ul>
+                        </div>
+
+                        <div class="log-card">
+                            <h2>Simulador Instantâneo de Frete</h2>
+                            <p class="clinic-sub">Calcule prazo e tarifa corporativa conforme peso da carga:</p>
+
+                            <div class="form-group" style="margin-top: 1rem;">
+                                <label for="logRegion">Região de Destino</label>
+                                <select id="logRegion" class="form-control">
+                                    <option value="1.0">Sudeste (Capitais e Interior)</option>
+                                    <option value="1.25">Sul (PR, SC, RS)</option>
+                                    <option value="1.45">Centro-Oeste & Nordeste</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="logWeight">Peso Faturado (kg): <strong id="logWeightVal">12 kg</strong></label>
+                                <input id="logWeight" type="range" min="1" max="100" value="12" style="width: 100%; accent-color: #2563eb;">
+                            </div>
+
+                            <div class="log-quote-results">
+                                <div class="log-quote-box">
+                                    <span>Atlas Rodoviário Standard (3 a 5 dias úteis)</span>
+                                    <strong id="quoteStandard">R$ 58,40</strong>
+                                </div>
+                                <div class="log-quote-box log-quote-fast">
+                                    <span>⚡ Atlas Air Expresso (Até 24h)</span>
+                                    <strong id="quoteExpress">R$ 104,00</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+    (function () {
+        // Alternador Desktop / Mobile da barra BUITY
+        const vpBtns = document.querySelectorAll('.viewport-btn');
+        const frame = document.getElementById('subsiteFrame');
+        vpBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const mode = btn.getAttribute('data-vp');
+                vpBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+                frame.classList.toggle('is-mobile-preview', mode === 'mobile');
+            });
+        });
+
+        // Lógica interativa Subsite 01: Pizzaria Forno Nobre
+        const menuGrid = document.getElementById('pizzaMenuGrid');
+        if (menuGrid) {
+            const cart = [];
+            const fmt = function (v) {
+                return 'R$ ' + v.toFixed(2).replace('.', ',');
+            };
+
+            function renderCart() {
+                const listEl = document.getElementById('pizzaCartItems');
+                const navCount = document.getElementById('pizzaNavCount');
+                const deliveryMode = document.querySelector('input[name="delivery_mode"]:checked').value;
+                const payMode = document.querySelector('input[name="pay_mode"]:checked').value;
+
+                let totalQty = 0;
+                let subtotal = 0;
+                cart.forEach(function (it) {
+                    totalQty += it.qty;
+                    subtotal += it.qty * it.price;
+                });
+
+                const fee = subtotal > 0 && deliveryMode === 'entrega' ? 7 : 0;
+                const discount = subtotal > 0 && payMode === 'pix' ? (subtotal * 0.05) : 0;
+                const grand = Math.max(0, subtotal + fee - discount);
+
+                navCount.textContent = totalQty + (totalQty === 1 ? ' item · ' : ' itens · ') + fmt(grand);
+                document.getElementById('pizzaSubtotal').textContent = fmt(subtotal);
+                document.getElementById('pizzaFee').textContent = fmt(fee);
+                document.getElementById('pizzaDiscount').textContent = '- ' + fmt(discount);
+                document.getElementById('pizzaGrandTotal').textContent = fmt(grand);
+
+                if (!cart.length) {
+                    listEl.innerHTML = '<p class="pizza-empty">Clique em "+ Adicionar à sacola" em qualquer pizza ao lado para testar o pedido ao vivo.</p>';
+                    return;
+                }
+
+                listEl.innerHTML = cart.map(function (it, idx) {
+                    return (
+                        '<div class="pizza-cart-row">' +
+                            '<div><strong>' + it.name + '</strong><small>' + it.size + ' · ' + fmt(it.price) + '</small></div>' +
+                            '<div class="pizza-qty-ctrl">' +
+                                '<button type="button" data-act="dec" data-idx="' + idx + '">−</button>' +
+                                '<span>' + it.qty + '</span>' +
+                                '<button type="button" data-act="inc" data-idx="' + idx + '">+</button>' +
+                            '</div>' +
+                        '</div>'
+                    );
+                }).join('');
+
+                listEl.querySelectorAll('button[data-act]').forEach(function (b) {
+                    b.addEventListener('click', function () {
+                        const i = parseInt(b.getAttribute('data-idx'), 10);
+                        if (b.getAttribute('data-act') === 'inc') {
+                            cart[i].qty += 1;
+                        } else {
+                            cart[i].qty -= 1;
+                            if (cart[i].qty <= 0) cart.splice(i, 1);
+                        }
+                        renderCart();
+                    });
+                });
+            }
+
+            window.pizzaAddItem = function (id, name, size, price) {
+                const key = id + ':' + size;
+                const existing = cart.find(function (c) { return c.key === key; });
+                if (existing) {
+                    existing.qty += 1;
+                } else {
+                    cart.push({ key: key, name: name, size: size, price: price, qty: 1 });
+                }
+                document.getElementById('pizzaLiveStatus').hidden = true;
+                renderCart();
+            };
+
+            // Seleção de tamanho e botão adicionar nos cards
+            menuGrid.querySelectorAll('.pizza-item-card').forEach(function (card) {
+                const priceEl = card.querySelector('.pizza-item-price');
+                const sizeBtns = card.querySelectorAll('.size-btn');
+                let currentSize = sizeBtns[1].getAttribute('data-size');
+                let currentPrice = parseFloat(card.getAttribute('data-grd'));
+
+                sizeBtns.forEach(function (sb, index) {
+                    sb.addEventListener('click', function () {
+                        sizeBtns.forEach(function (x) { x.classList.remove('is-selected'); });
+                        sb.classList.add('is-selected');
+                        currentSize = sb.getAttribute('data-size');
+                        currentPrice = parseFloat(card.getAttribute(index === 0 ? 'data-med' : 'data-grd'));
+                        priceEl.textContent = fmt(currentPrice);
+                    });
+                });
+
+                card.querySelector('.pizza-add-btn').addEventListener('click', function () {
+                    window.pizzaAddItem(
+                        card.getAttribute('data-id'),
+                        card.getAttribute('data-name'),
+                        currentSize,
+                        currentPrice
+                    );
+                });
+            });
+
+            // Filtro de categorias da pizzaria
+            document.querySelectorAll('.pizza-cat-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const cat = btn.getAttribute('data-pcat');
+                    document.querySelectorAll('.pizza-cat-btn').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+                    menuGrid.querySelectorAll('.pizza-item-card').forEach(function (card) {
+                        card.style.display = (cat === 'all' || card.getAttribute('data-pcat') === cat) ? '' : 'none';
+                    });
+                });
+            });
+
+            document.querySelectorAll('input[name="delivery_mode"], input[name="pay_mode"]').forEach(function (r) {
+                r.addEventListener('change', renderCart);
+            });
+
+            document.getElementById('pizzaClearBtn').addEventListener('click', function () {
+                cart.length = 0;
+                document.getElementById('pizzaLiveStatus').hidden = true;
+                renderCart();
+            });
+
+            document.getElementById('pizzaCheckoutBtn').addEventListener('click', function () {
+                if (!cart.length) {
+                    window.pizzaAddItem('margherita', 'Margherita di Napoli', 'Grande (8 fatias)', 64);
+                }
+                document.getElementById('pizzaLiveStatus').hidden = false;
+            });
+
+            // Inicia com 1 Margherita de exemplo para o visitante já ver a sacola viva
+            window.pizzaAddItem('margherita', 'Margherita di Napoli', 'Grande (8 fatias)', 64);
+        }
+
+        // Lógica interativa Subsite 02: Clínica Vitae
+        const clinicBtn = document.getElementById('clinicConfirmBtn');
+        if (clinicBtn) {
+            let chosenSlot = '09:00';
+            document.querySelectorAll('.slot-btn').forEach(function (sb) {
+                sb.addEventListener('click', function () {
+                    document.querySelectorAll('.slot-btn').forEach(function (x) { x.classList.remove('is-selected'); });
+                    sb.classList.add('is-selected');
+                    chosenSlot = sb.getAttribute('data-slot');
+                });
+            });
+
+            clinicBtn.addEventListener('click', function () {
+                const spec = document.getElementById('clinicSpec').value;
+                const patient = document.getElementById('clinicPatient').value || 'Paciente';
+                document.getElementById('voucherTitle').textContent = '✓ Consulta Confirmada · Protocolo #VIT-8492';
+                document.getElementById('voucherText').textContent = 'Agendamento registrado com sucesso para ' + patient + '.';
+                document.getElementById('voucherDetails').innerHTML =
+                    '<li><strong>Especialidade:</strong> ' + spec + '</li>' +
+                    '<li><strong>Data e Horário:</strong> Amanhã às ' + chosenSlot + '</li>' +
+                    '<li><strong>Status:</strong> Confirmado automaticamente no painel da clínica</li>';
+            });
+        }
+
+        // Lógica interativa Subsite 03: Atlas Express Logística
+        const logTimeline = document.getElementById('logTimeline');
+        if (logTimeline) {
+            const shipments = {
+                'ATX-9042-SP': {
+                    meta: 'Origem: Barueri/SP → Destino: Vitória/ES · Previsão: Hoje até 18:00',
+                    steps: [
+                        ['Hoje · 07:35', 'Saiu para entrega ao destinatário', 'Unidade Vitória/ES'],
+                        ['Hoje · 03:10', 'Descarga concluída no Hub Regional', 'Serra/ES'],
+                        ['Ontem · 19:45', 'Transferência interestadual iniciada', 'Barueri/SP'],
+                        ['Ontem · 14:20', 'Coleta conferida e etiquetada', 'Centro Logístico SP']
+                    ]
+                },
+                'ATX-7718-RJ': {
+                    meta: 'Origem: Curitiba/PR → Destino: Rio de Janeiro/RJ · Status: Finalizado',
+                    steps: [
+                        ['Ontem · 16:12', 'Carga entregue com comprovante digital assinado', 'Recebido por M. Costa'],
+                        ['Ontem · 08:20', 'Veículo dedicado em rota urbana', 'Hub Galeão/RJ'],
+                        ['30/11 · 21:00', 'Consolidação expressa concluída', 'Curitiba/PR']
+                    ]
+                },
+                'ATX-5520-PR': {
+                    meta: 'Origem: Belo Horizonte/MG → Destino: Londrina/PR · Em trânsito',
+                    steps: [
+                        ['Hoje · 06:50', 'Em triagem automatizada na esteira óptica', 'Hub Campinas/SP'],
+                        ['Ontem · 22:15', 'Saída da unidade de origem', 'Contagem/MG']
+                    ]
+                }
+            };
+
+            function renderShipment(code) {
+                const data = shipments[code];
+                document.getElementById('logTrackHeading').textContent = 'Rastreio: ' + code;
+                document.getElementById('logTrackMeta').textContent = data.meta;
+                logTimeline.innerHTML = data.steps.map(function (st, i) {
+                    return (
+                        '<li class="' + (i === 0 ? 'is-latest' : '') + '">' +
+                            '<span class="log-time">' + st[0] + '</span>' +
+                            '<strong>' + st[1] + '</strong>' +
+                            '<small>' + st[2] + '</small>' +
+                        '</li>'
+                    );
+                }).join('');
+            }
+
+            document.querySelectorAll('.code-chip').forEach(function (chip) {
+                chip.addEventListener('click', function () {
+                    document.querySelectorAll('.code-chip').forEach(function (c) { c.classList.toggle('is-active', c === chip); });
+                    renderShipment(chip.getAttribute('data-code'));
+                });
+            });
+
+            const weightInput = document.getElementById('logWeight');
+            const regionSelect = document.getElementById('logRegion');
+            function calcQuote() {
+                const w = parseFloat(weightInput.value);
+                const mult = parseFloat(regionSelect.value);
+                document.getElementById('logWeightVal').textContent = w + ' kg';
+                const std = (32 + w * 2.2) * mult;
+                const exp = (58 + w * 3.85) * mult;
+                document.getElementById('quoteStandard').textContent = 'R$ ' + std.toFixed(2).replace('.', ',');
+                document.getElementById('quoteExpress').textContent = 'R$ ' + exp.toFixed(2).replace('.', ',');
+            }
+            weightInput.addEventListener('input', calcQuote);
+            regionSelect.addEventListener('change', calcQuote);
+
+            renderShipment('ATX-9042-SP');
+            calcQuote();
+        }
+    })();
+    </script>
+</body>
+</html>

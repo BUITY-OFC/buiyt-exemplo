@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Consulta Processual CNJ BUITY">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#060709"/>
+      <stop offset="55%" stop-color="#111d17"/>
+      <stop offset="100%" stop-color="#1c2f25"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg1)"/>
+  <circle cx="670" cy="90" r="160" fill="#b9e600" opacity="0.1"/>
+  <rect x="70" y="75" width="660" height="300" rx="18" fill="#0d1310" stroke="#2f4338" stroke-width="2"/>
+  <rect x="105" y="110" width="180" height="28" rx="14" fill="#b9e600" opacity="0.18"/>
+  <text x="122" y="129" fill="#b9e600" font-family="monospace" font-size="13" font-weight="bold">CNJ · 20 DÍGITOS</text>
+  <text x="105" y="185" fill="#f4f7f4" font-family="sans-serif" font-size="30" font-weight="bold">0003503-18.2026.8.05.0191</text>
+  <rect x="105" y="215" width="420" height="14" rx="7" fill="#25362d"/>
+  <rect x="105" y="245" width="330" height="14" rx="7" fill="#1d2b24"/>
+  <rect x="105" y="290" width="150" height="42" rx="8" fill="#b9e600"/>
+  <text x="132" y="316" fill="#060709" font-family="sans-serif" font-size="14" font-weight="bold">API JSON 200</text>
+  <rect x="275" y="290" width="190" height="42" rx="8" fill="#16211b" stroke="#3b4f44"/>
+  <text x="302" y="316" fill="#a6b4ad" font-family="sans-serif" font-size="14">LGPD Protegido</text>
+</svg>

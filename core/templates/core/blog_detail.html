@@ -1,0 +1,78 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}{{ post.title }} — Blog BUITY{% endblock %}
+
+{% block meta_head %}
+<meta name="description" content="{{ post.meta_description }}">
+{% endblock %}
+
+{% block content %}
+<section class="hero showcase-hero">
+    <div class="container">
+        <div class="blog-article-header" data-reveal>
+            <a href="{% url 'core:blog_list' %}" class="blog-back-link">← Voltar para todos os artigos</a>
+            <div style="margin-top: 1rem;">
+                <span class="eyebrow-pill">{{ post.category }} · {{ post.date }} · {{ post.read_time }}</span>
+            </div>
+            <h1>{{ post.title }}</h1>
+            <p class="hero-subtitle">{{ post.excerpt }}</p>
+        </div>
+    </div>
+</section>
+
+<div class="shape-divider shape-dark-to-light" aria-hidden="true">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+        <path class="shape-layer-accent" d="M0,42 C320,108 620,-8 980,58 C1180,94 1330,68 1440,30 L1440,110 L0,110 Z"></path>
+        <path class="shape-layer-main" d="M0,58 C340,116 660,8 1020,70 C1210,102 1350,82 1440,48 L1440,110 L0,110 Z"></path>
+    </svg>
+</div>
+
+<section class="section-light">
+    <div class="container">
+        <article class="blog-article-box" data-reveal>
+            <img src="{% static post.cover_static %}" alt="{{ post.title }}" class="blog-hero-banner-img">
+
+            <div class="blog-article-content">
+                {% for sec in post.sections %}
+                    <h2>{{ sec.heading }}</h2>
+                    {% for p in sec.paragraphs %}
+                        <p>{{ p }}</p>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+
+            <div class="unlimited-cta-box" style="margin-top: 2.5rem;">
+                <div>
+                    <span class="section-kicker-dark">Experimente na Prática</span>
+                    <h3>Teste agora gratuitamente no ecossistema BUITY</h3>
+                    <p>Acesse a ferramenta interativa ou entre na sua conta para falar em tempo real com nossa equipe.</p>
+                </div>
+                <div>
+                    <a href="{% url post.cta_url_name %}" class="btn btn-lime btn-lg">{{ post.cta_label }}</a>
+                </div>
+            </div>
+        </article>
+
+        {% if related_posts %}
+            <div style="margin-top: 3.5rem;" data-reveal>
+                <h2 style="font-family:'Space Grotesk',sans-serif;margin-bottom:1.25rem;">Leia também no Blog BUITY</h2>
+                <div class="grid-2">
+                    {% for rel in related_posts %}
+                        <article class="blog-card">
+                            <a href="{% url 'core:blog_detail' rel.slug %}" class="blog-cover-link">
+                                <img src="{% static rel.cover_static %}" alt="{{ rel.title }}" class="blog-cover-img">
+                            </a>
+                            <div class="blog-card-body">
+                                <span class="showcase-cat">{{ rel.category }}</span>
+                                <h2><a href="{% url 'core:blog_detail' rel.slug %}">{{ rel.title }}</a></h2>
+                                <p>{{ rel.excerpt }}</p>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
